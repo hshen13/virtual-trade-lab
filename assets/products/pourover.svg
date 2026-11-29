@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6dc"/><stop offset="1" stop-color="#e0cfbd"/></linearGradient></defs><rect width="480" height="480" fill="url(#b)"/><ellipse cx="240" cy="372" rx="165" ry="14" fill="#000" opacity=".09"/>
+<path d="M118 250 Q60 230 70 160 Q72 150 80 152 L86 156 Q84 210 120 230" fill="none" stroke="#b5bbc1" stroke-width="10" stroke-linecap="round"/>
+<path d="M110 360 L118 220 Q120 200 140 200 L230 200 Q250 200 252 220 L260 360 Z" fill="#c8ccd0"/><path d="M118 220 Q120 200 140 200 L230 200 Q250 200 252 220 L253 240 L117 240 Z" fill="#dfe2e5"/>
+<path d="M254 240 Q306 252 290 320" fill="none" stroke="#9aa1a8" stroke-width="12" stroke-linecap="round"/><rect x="160" y="182" width="50" height="20" rx="8" fill="#9aa1a8"/>
+<path d="M300 330 L380 330 L372 370 L308 370 Z" fill="#6b4a36"/><rect x="296" y="322" width="88" height="10" rx="5" fill="#f7f3ee"/>
+<path d="M290 236 L390 236 L362 300 L318 300 Z" fill="#f7f3ee"/><rect x="306" y="300" width="68" height="10" rx="4" fill="#ece4da"/></svg>

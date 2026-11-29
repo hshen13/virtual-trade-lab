@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商品详情 · Virtual Trade Lab</title><link rel="stylesheet" href="profit.css?v=market-1"><script defer src="language.js?v=market-1"></script><script defer src="catalog.js?v=market-1"></script><script defer src="market.js?v=market-1"></script></head><body class="market">
+<div class="notice">模拟市场：商品、店铺与价格均为示例，不能下单或付款。</div>
+<header class="topbar"><a class="brand" href="./"><b>V</b>Virtual Trade Lab</a><form class="search" role="search" action="index.html"><input name="q" type="search" placeholder="搜索商品、店铺或分类" aria-label="搜索商品"><button>搜索</button></form><nav class="links"><a href="seller.html">卖家中心</a><span class="language" aria-label="Language"><a href="?lang=en" hreflang="en">EN</a><a href="?lang=zh" hreflang="zh-CN">中文</a></span></nav></header>
+<main class="wrap">
+<p class="crumbs"><a href="./">首页</a> / <a id="d-cat" href="./"></a></p>
+<section id="detail" class="detail"><div class="detail-img"><img id="d-img" alt=""></div><div class="detail-info"><p class="shop" id="d-shop"></p><h1 id="d-name"></h1><div class="price big" id="d-price"></div><div class="tags" id="d-tags"></div>
+<dl class="facts"><dt>配送</dt><dd id="d-ship"></dd><dt>售后</dt><dd id="d-returns"></dd></dl><ul id="d-specs" class="specs"></ul>
+<div class="actions"><button id="d-compare" type="button" class="compare-toggle wide"></button><span class="muted">模拟市场不支持下单</span></div>
+<a id="d-seller" class="seller-entry" href="seller.html"><span class="eyebrow">卖家后台</span><strong>推广测算：这款商品花多少钱推广、预计卖几单、扣完成本能赚多少</strong><span>进入 →</span></a></div></section>
+<h2 class="section-title">相关商品</h2><div id="related" class="grid-products"></div>
+</main>
+<div id="tray" class="tray" hidden><div id="tray-items" class="tray-items"></div><span id="tray-count"></span><button id="tray-open" type="button">开始对比</button><button id="tray-clear" type="button" class="ghost">清空</button></div>
+<dialog id="compare"><div class="dialog-head"><h2>商品对比</h2><button id="compare-close" type="button" class="ghost">关闭</button></div><div class="scroll"><table id="compare-table" class="compare-table"></table></div></dialog>
+<footer class="foot"><a href="safety.md">使用边界、隐私与纠错</a></footer>
+</body></html>

@@ -11,6 +11,7 @@ const actualFields = [
  ['control',t('留白组人数'),1],['baseSales',t('留白组销售额（退款前）'),0],['baseRefunds',t('留白组实际退款'),0],['baseVariable',t('留白组实际变动成本'),0],
  ['spend',t('实际广告费'),0],['overhead',t('本次额外人工及固定支出'),0]];
 const examples = [[300,1.5,2,400,100,10,5,10,70,0,4,37.5],[150,.6,3,19,0,12,4,0,75,0,2,25],[500,.9,4,65,24,5,12,8,65,30,3,25]];
+if (typeof productPlan !== 'undefined' && productPlan) examples.unshift(productPlan);
 function fields(container, schema) {
  for (const [key,title,min,max] of schema) {
   const label=document.createElement('label'), input=document.createElement('input');
@@ -24,10 +25,12 @@ function showExample(){if(byId('preset').value==='shared')return;planFields.forE
 function render(){
  const valid=byId('plan').checkValidity(), p=read(planFields);
  byId('metrics').replaceChildren();byId('scenarios').replaceChildren();
+ for(const k of ['kpi-spend','kpi-orders','kpi-profit','kpi-orders-note'])if(byId(k))byId(k).textContent=k==='kpi-orders-note'?'':'—';
  byId('net').textContent='—';byId('verdict').textContent=t('请补全有效参数。');
  if(!valid)return;
  const v=forecast(p);
  byId('net').textContent=money(v.profit);
+ if(byId('kpi-spend')){byId('kpi-spend').textContent=money(p.budget);byId('kpi-orders').textContent=v.orders.toFixed(1)+t(' 单');byId('kpi-orders-note').textContent=t('其中广告新增 ')+v.incrementalOrders.toFixed(1)+t(' 单');byId('kpi-profit').textContent=money(v.profit);byId('kpi-profit').parentElement.classList.toggle('loss',v.profit<0);}
  byId('verdict').textContent=v.profit>0?t('按当前假设，本次投放有正贡献。'):v.profit<0?t('按当前假设，本次投放亏损。'):t('按当前假设，本次投放持平。');
  const stats=[t('预计点击 ')+v.clicks.toFixed(1),t('归因订单 ')+v.orders.toFixed(1),t('新增订单 ')+v.incrementalOrders.toFixed(1),t('每单贡献 ')+money(v.margin),t('保本点击价 ')+money(v.maxCpc),t('保本购买率 ')+(v.breakEvenRate===null||v.breakEvenRate>100?t('无法达到'):v.breakEvenRate.toFixed(2)+'%')];
  for(const s of stats){const el=document.createElement('span');el.textContent=s;byId('metrics').append(el);}
@@ -113,7 +116,7 @@ byId('share-tool').onclick=async()=>{
   else {await navigator.clipboard.writeText(url);status.textContent=t('已复制公开链接。');}
  } catch(e){status.textContent=e.name==='AbortError'?t('分享已取消。'):url;}
 };
-const publicHome='https://hshen13.github.io/virtual-trade-lab/';
+const publicHome='https://hshen13.github.io/virtual-trade-lab/seller.html';
 const sharedFields=[...planFields,...strategyInputs];
 function shareUrl(){
  if(!byId('include-plan').checked)return publicHome;
