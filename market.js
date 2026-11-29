@@ -114,6 +114,20 @@ if ($('detail')){
  $('d-specs').replaceChildren(...p.specs.map(s => { const li = document.createElement('li'); li.textContent = L(s); return li; }));
  $('d-compare').dataset.id = p.id; $('d-compare').onclick = () => toggleCompare(p.id);
  $('d-seller').href = pageLink('seller.html',{product:p.id});
+ $('d-fc').href = pageLink('first-customers.html',{product:p.id}) + '#trial';
+ const keys = ['budget','cpc','rate','price','cost','fee','refund','returnCost','lift','fixed','hours','wage'];
+ const plan = Object.fromEntries(keys.map((k,i) => [k, p.plan[i]]));
+ $('c-budget').value = plan.budget; $('c-cpc').value = plan.cpc; $('c-rate').value = plan.rate;
+ const est = () => {
+  const b = $('c-budget').valueAsNumber, c = $('c-cpc').valueAsNumber, r = $('c-rate').valueAsNumber;
+  if (!(b > 0 && c > 0 && r >= 0 && r <= 100)) { $('c-orders').textContent = $('c-profit').textContent = '—'; return; }
+  const v = forecast({...plan, budget:b, cpc:c, rate:r});
+  $('c-orders').textContent = v.orders.toFixed(1) + ' ' + t('单，其中广告新增') + ' ' + v.incrementalOrders.toFixed(1);
+  $('c-profit').textContent = priceText(Math.round(v.profit*100)/100);
+  $('c-profit').parentElement.classList.toggle('loss', v.profit < 0);
+ };
+ for (const id of ['c-budget','c-cpc','c-rate']) $(id).oninput = est;
+ est();
  const related = catalog.filter(x => x.id !== p.id && (x.cat === p.cat || x.shop === p.shop));
  const more = related.length ? related : catalog.filter(x => x.id !== p.id).slice(0,4);
  $('related').replaceChildren(...more.slice(0,4).map(card));
