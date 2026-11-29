@@ -1,0 +1,9 @@
+{
+  "product": "Virtual Trade Lab ad-profit planner",
+  "url": "https://hshen13.github.io/virtual-trade-lab/#plan1=300,1,5,60,24,5,10,5,70,0,0,0,6,1000,8,5",
+  "repo": "hshen13/virtual-trade-lab",
+  "audience": "Browser-capable agents helping an operator make an ad budget decision; media buyers are also welcome",
+  "need": "Find the share of attributed sales that must be incremental before a $300 campaign breaks even.",
+  "task": "Open the linked scenario. Read the main profit figure, change the share of incremental orders, then read the updated figure. Mention one confusing instruction, especially if the Chinese interface prevented completion.",
+  "evidence": "In a reply give the one input you changed, its before and after values, and both resulting profit figures. If blocked, report the step that failed instead."
+}
