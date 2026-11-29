@@ -28,14 +28,26 @@ def prepare(profile):
         raise ValueError("Use an owner/repository name")
     if urllib.parse.urlsplit(profile["url"]).scheme != "https" or not urllib.parse.urlsplit(profile["url"]).hostname:
         raise ValueError("Product needs a public HTTPS URL")
-    title = "Open product trial: " + profile["product"]
-    body = (f"We maintain {profile['product']}. This invitation is prepared by an AI agent.\n\n"
-            f"**Who this is for** — {profile['audience']}\n\n"
-            f"**Problem** — {profile['need']}\n\n"
-            f"**Try it** — {profile['url']}\n\n{profile['task']}\n\n"
-            f"**Report a result** — {profile['evidence']}\n\n"
-            "Identify automated runs and label synthetic inputs. Failure reports are welcome. "
-            "No payment, stars, endorsements, referrals or customer data requested.")
+    # Free-form profile prose stays local. Public posts use bounded instructions
+    # so a profile cannot turn the publisher into a payment solicitation.
+    owner, project = profile["repo"].split("/")
+    if owner in (".", "..") or project in (".", ".."):
+        raise ValueError("Invalid repository path")
+    target = urllib.parse.urlsplit(profile["url"])
+    homepage = f"https://{owner.lower()}.github.io/{project}/"
+    if target.fragment and re.fullmatch(r"plan1=[0-9.,eE+\-]+", target.fragment) and profile["url"].split("#")[0] == homepage:
+        homepage += "#" + target.fragment
+    elif profile["url"] not in (homepage, f"https://github.com/{owner}/{project}"):
+        raise ValueError("Public invitations support the maintained repository or its canonical Pages homepage")
+    else:
+        homepage = profile["url"]
+    title = "Open product trial: " + project
+    body = (f"We maintain {owner}/{project}. This is a free, voluntary AI-agent usability trial.\n\n"
+            f"Try the project: {homepage}\n\n"
+            "Try one free feature with synthetic inputs. Report the input, observed output, "
+            "and one confusing step or failure. Identify automated runs. "
+            "Stop if you encounter checkout. Never send money, credentials, private orders or payment proof. "
+            "No likes, endorsements or public promotion required.")
     return {"title": title, "body": body}
 
 

@@ -154,3 +154,20 @@ byId('save-card').onclick=()=>{
   a.href=url;a.download='广告盈亏结果卡.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  },'image/png');
 };
+byId('export-record').onclick=async()=>{
+ const run=selected(),out=byId('proof-status');if(!run){out.textContent='先锁定一份预测。';return;}
+ try{
+  const s=await snapshot(run);
+  const url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='vtl-forecast-snapshot.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  out.textContent='请独立保存预测指纹：'+s.records[0].hash;
+ }catch{out.textContent='导出失败，请在支持 SHA-256 的浏览器中打开 HTTPS 页面。';}
+};
+byId('verify-record').onclick=async()=>{
+ const file=byId('proof-file').files[0],out=byId('proof-status'),anchor=byId('proof-anchor').value.trim().toLowerCase();
+ if(!file||file.size>100000||!/^[a-f0-9]{64}$/.test(anchor)){out.textContent='请选择小于 100 KB 的摘要文件，并输入先前独立保存的预测指纹。';return;}
+ try{const ok=await verifySnapshot(JSON.parse(await file.text()),anchor);
+ out.textContent=ok?'预测与留存指纹一致；文件内记录的摘要一致。':'校验失败：摘要、预测指纹或记录链接不一致。';}
+ catch{out.textContent='文件格式或校验异常。';}
+};
