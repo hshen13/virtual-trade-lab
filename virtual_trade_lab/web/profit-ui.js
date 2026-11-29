@@ -65,3 +65,43 @@ byId('actual').onsubmit=e=>{e.preventDefault();const a=read(actualFields);
  if(a.refunds>a.sales||a.baseRefunds>a.baseSales){byId('observed').textContent='同批订单的退款不可超过该组销售额。';return;}
  selected().actual=a;const persisted=save();selectRun();if(!persisted)byId('observed').textContent+=' 浏览器存储不可用，仅本次页面有效。';};
 history();showExample();
+const strategyInputs=[['rounds','计划轮数',1,24],['audience','可触达独立人数',1,1e9],['response','竞争跟进涨价幅度 %',0,100],['pressure','每轮外部点击价涨幅 %',0,100]];
+const policies={wait:'不投放',pilot:'试投，按反馈加码',steady:'直接分期投放'};
+fields('strategy-inputs',strategyInputs);
+for(const [i,field] of strategyInputs.entries())byId(field[0]).value=[6,1000,8,5][i];
+for(const k of ['rounds','audience'])byId(k).step='1';
+function drawStrategies(){
+ const area=byId('strategies'), log=byId('round-log');
+ area.replaceChildren();log.replaceChildren();byId('strategy-result').textContent='';
+ if(!byId('market').checkValidity()||!byId('plan').checkValidity()){
+  byId('strategy-result').textContent='请补全投放计划和市场条件。';return;
+ }
+ const p=read(planFields),m=read(strategyInputs);
+ const pressures=[0,m.pressure,Math.min(200,m.pressure*2)];
+ const results=Object.keys(policies).map(key=>({key,paths:pressures.map(v=>campaignPath(p,m,key,v))}));
+ const best=Math.max(...results.map(r=>r.paths[1].profit));
+ byId('strategy-result').textContent='按基准假设，利润最高的做法是'+results.filter(r=>Math.abs(r.paths[1].profit-best)<1e-8).map(r=>policies[r.key]).join(' / ')+'。';
+ function row(parent,values,header=false){
+  const tr=parent.insertRow();
+  for(const v of values){const cell=document.createElement(header?'th':'td');cell.textContent=v;tr.append(cell);}
+ }
+ row(area,['策略','外部不涨价','基准','双倍涨幅','基准花费'],true);
+ for(const r of results)row(area,[policies[r.key],...r.paths.map(v=>money(v.profit)),money(r.paths[1].spent)]);
+ const path=results.find(r=>r.key===byId('trace').value).paths[1];
+ row(log,['轮次 / 决定','广告费','点击价','首次触达','新增订单','累计利润'],true);
+ for(const r of path.rows)row(log,[r.round+' · '+r.action,money(r.spend),money(r.cpc),r.fresh.toFixed(1),r.orders.toFixed(2),money(r.total)]);
+ byId('trace-note').textContent='已用 '+money(path.spent)+'，剩余预算 '+money(path.unused)+'。'+(path.rows.length<m.rounds&&path.spent<p.budget-0.01?'后续不再投放。':'');
+}
+byId('market').oninput=drawStrategies;byId('plan').addEventListener('input',drawStrategies);
+byId('preset').addEventListener('change',drawStrategies);byId('trace').onchange=drawStrategies;drawStrategies();
+const evidenceFields=[['pastSpend','同批广告实付',.01],['pastClicks','有效点击数',1],['pastBuyers','发生购买的点击数',0]];
+fields('evidence-inputs',evidenceFields);
+for(const key of ['pastClicks','pastBuyers'])byId(key).step='1';
+byId('history-input').onsubmit=e=>{
+ e.preventDefault();
+ const a=read(evidenceFields);
+ if(a.pastBuyers>a.pastClicks){byId('evidence-note').textContent='购买点击不能超过有效点击。';return;}
+ byId('cpc').value=a.pastSpend/a.pastClicks;byId('rate').value=100*a.pastBuyers/a.pastClicks;
+ byId('evidence-note').textContent='已应用 '+a.pastClicks+' 次点击、'+a.pastBuyers+' 次购买。请另核受众规模和新增比例。';
+ render();drawStrategies();
+};

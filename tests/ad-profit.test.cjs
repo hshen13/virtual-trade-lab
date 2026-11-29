@@ -15,3 +15,16 @@ test('normalize unequal randomized groups before comparing contribution',()=>{
  const observed=evaluateTrial({exposed:200,control:100,sales:600,refunds:50,variable:150,baseSales:180,baseRefunds:10,baseVariable:50,spend:100,overhead:30},-10);
  assert.equal(observed.baseline,240);assert.equal(observed.profit,30);assert.equal(observed.error,40);
 });
+test('policies respect budget, audience and the wait alternative',()=>{
+ const {campaignPath}=require('../virtual_trade_lab/web/profit-model.js');
+ const m={rounds:6,audience:100,response:15};
+ for(const key of ['wait','pilot','steady']){
+  const r=campaignPath(plan,m,key,5);
+  assert.ok(r.spent<=plan.budget+1e-9);
+  assert.ok(r.rows.reduce((a,v)=>a+v.fresh,0)<=m.audience);
+  if(key==='wait')assert.equal(r.profit,0);
+ }
+ const bad=campaignPath({...plan,lift:0},m,'pilot',5);
+ assert.equal(bad.rows.length,1);
+ assert.equal(bad.profit,-bad.spent-30);
+});

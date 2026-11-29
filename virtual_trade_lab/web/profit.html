@@ -1,8 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>广告利润实验室 · Virtual Trade Lab</title><link rel="stylesheet" href="profit.css"><script defer src="profit-model.js"></script><script defer src="profit-ui.js"></script></head><body>
 <header>Virtual Trade Lab <span>虚拟交易实验室</span></header>
 <main><h1>这笔广告，能赚多少？</h1><p>先算一款商品的一次投放，再用同一批次的订单和对照组核账。金额单位为美元。</p>
-<section class="panel"><div class="head"><h2>投放计划</h2><label>选用示例 <select id="preset"><option>工业短片试单</option><option>数字模板</option><option>实体商品</option></select></label></div><form id="plan"><div id="inputs" class="grid"></div><button>锁定本次预测</button></form><small>示例参数均为假设。点击按固定单价购买，客单价固定，退款按全额计。预计订单为均值，可含小数。</small></section>
+<section class="panel"><div class="head"><h2>投放计划</h2><label>选用示例 <select id="preset"><option>工业短片试单</option><option>数字模板</option><option>实体商品</option></select></label></div><details><summary>用最近一轮真实投放估计点击价和购买率</summary><p>使用同一商品、渠道、人群和归因窗口的已结束批次。购买数按有付款的点击去重。单轮观测仍可能波动，广告新增比例需要另行估计。</p><form id="history-input"><div class="grid" id="evidence-inputs"></div><button>应用历史数据</button></form><output id="evidence-note"></output></details><form id="plan"><div id="inputs" class="grid"></div><button>锁定本次预测</button></form><small>示例参数均为假设。点击按固定单价购买，客单价固定，退款按全额计。预计订单为均值，可含小数。</small></section>
 <section class="summary" aria-live="polite"><h2>预计增量经营利润</h2><strong id="net">—</strong><p id="verdict"></p><div id="metrics"></div></section>
 <section class="panel"><h2>转化率变化时，利润如何变化？</h2><p>仅改变转化率，展示基准的 50%、100%、150%。这些是压力情景，未估计出现概率。</p><div id="scenarios"></div></section>
+<section class="panel"><h2>投放前，哪种做法值得试？</h2><p>把同一预算分成多轮。新受众逐渐减少；当上一轮的新增订单贡献超过当轮广告费，假设竞争者跟进，下一轮点击价上升。三个外部涨价情景均保留竞争反应。</p>
+<form id="market"><div id="strategy-inputs" class="grid"></div></form><p id="strategy-result" class="market-lead" aria-live="polite"></p><div class="scroll"><table id="strategies" class="market-table" aria-label="各策略增量利润"></table></div>
+<label>查看基准情景的逐轮决定 <select id="trace"><option value="pilot">小额试投</option><option value="steady">直接分期投放</option><option value="wait">不投放</option></select></label>
+<div class="scroll"><table id="round-log" class="market-table" aria-label="逐轮结果"></table></div><p id="trace-note"></p>
+<details><summary>决策规则和证据边界</summary><p>不投放的新增利润为零。启动即承担计划中的全部额外人工和固定成本；试投首轮只花常规单轮预算的四分之一，此后按上一轮的边际贡献决定停投或翻倍，单轮上限为常规预算的两倍。模型假定复触不再带来订单、退款会及时反映在收益中。表内订单是条件期望，实际小额试投可能零成交。用户输入的点击价、购买率和竞争反应未经实时广告竞价数据校准。</p></details></section>
 <section class="panel"><h2>投后验证</h2><p>投放前随机分出可投广告组与留白组，记录两组所有订单，等同一退款窗口结束后填入汇总。人数按最初分组统计，含未点击的人。两组贡献按人数折算，差额再扣投放费用。</p>
 <label>已锁定的计划 <select id="history"></select></label><form id="actual"><div id="actuals" class="grid"></div><label><input type="checkbox" id="confirm" required> 已随机分组，观察期一致，退款窗口已结束</label><br><button>保存核账结果</button></form><output id="observed"></output><small>结果来自手工输入的汇总数据。单次试验给出点估计；小样本的偶然差异仍可能改变盈亏方向。记录保存在当前浏览器。</small></section></main></body></html>
