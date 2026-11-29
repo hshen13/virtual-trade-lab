@@ -171,3 +171,23 @@ byId('verify-record').onclick=async()=>{
  out.textContent=ok?t('预测与留存指纹一致；文件内记录的摘要一致。'):t('校验失败：摘要、预测指纹或记录链接不一致。');}
  catch{out.textContent=t('文件格式或校验异常。');}
 };
+const switchDraftKey = 'vtl-language-switch:' + location.pathname + location.hash;
+for (const link of document.querySelectorAll('.language a')) {
+ link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const values = {};
+  for (const [key] of sharedFields) values[key] = byId(key).value;
+  try { sessionStorage.setItem(switchDraftKey, JSON.stringify(values)); } catch {}
+ });
+}
+try {
+ const values = JSON.parse(sessionStorage.getItem(switchDraftKey) || 'null');
+ if (values) {
+  sessionStorage.removeItem(switchDraftKey);
+  for (const [key] of sharedFields) {
+   if (typeof values[key] === 'string') byId(key).value = values[key];
+  }
+  render();
+  drawStrategies();
+ }
+} catch {}
