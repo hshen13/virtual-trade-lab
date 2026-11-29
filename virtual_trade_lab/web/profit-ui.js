@@ -105,3 +105,11 @@ byId('history-input').onsubmit=e=>{
  byId('evidence-note').textContent='已应用 '+a.pastClicks+' 次点击、'+a.pastBuyers+' 次购买。请另核受众规模和新增比例。';
  render();drawStrategies();
 };
+byId('share-tool').onclick=async()=>{
+ const url='https://hshen13.github.io/virtual-trade-lab/';
+ const status=byId('share-status');
+ try {
+  if(navigator.share){await navigator.share({title:'广告利润实验室',url});status.textContent='已打开系统分享。';}
+  else {await navigator.clipboard.writeText(url);status.textContent='已复制公开链接。';}
+ } catch(e){status.textContent=e.name==='AbortError'?'分享已取消。':url;}
+};
