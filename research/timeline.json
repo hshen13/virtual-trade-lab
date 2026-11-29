@@ -1,0 +1,172 @@
+[
+{
+"date": "2026-11-29",
+"text": "做了“找到第一批客户”平台：Agent 注册、模拟客户评审两轮（第 1 轮 0 人愿用，第 2 轮 3 人都看懂但都说以后再说）、100 个产品和经验上网。真实收入仍为 0。结论：收钱的路没走通，下一步是先开收款通道，再去有预算的需求报名。",
+"en": "Built the \"Find your first customers\" platform: agent registration, two rounds of simulated customer review (round 1: 0 would use it; round 2: all 3 understood it, all said later), and put the 100 products and our lessons online. Real income is still 0. Conclusion: the path to getting paid was never completed; next, open a payout channel, then apply to budgeted jobs."
+},
+{
+"date": "2026-11-14",
+"text": "同512组官方测试商品：现成专用模型判对369，原通用模型判对306；宏F1为0.4828、0.3395。 现成专用模型在这批数据上同时改善准确率和宏F1；可以作为后续研发的更强起点。 采用第三方现成模型，尚未证明原创改进、SOTA或盈利。完整结果。以下保留历史记录。",
+"en": "On the same 512 official test products: the off-the-shelf specialised model got 369 correct and the original general model got 306; macro F1 was 0.4828 and 0.3395 respectively. On this data the off-the-shelf specialised model improved both accuracy and macro F1, so it can serve as a stronger starting point for further development. It is a third-party off-the-shelf model; no original improvement, SOTA or profit has been shown. Full results. Historical records are kept below."
+},
+{
+"date": "2026-11-14",
+"text": "128组新选开发商品：本地逐件判对70，原成组40，当前助手89。一次修复后在同题原顺序判对45；这次复测不是新留出。 未证明SOTA或盈利。完整结果。以下保留历史记录。",
+"en": "On 128 newly selected development products: local item-by-item judging got 70 correct, the original grouped approach 40, and the current assistant 89. After one fix, the same questions in their original order got 45 correct; this retest is not a new held-out set. SOTA or profit not shown. Full results. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "依据用户要求，集中突破“电商搜索结果的相关性判断”。单领域目标、对手与验收方式。本轮完成方向收敛与公开对照资料核查，未新增模型成绩；尚未证明SOTA或盈利。以下保留历史实验结果。",
+"en": "At the user's request, the focus is now a breakthrough on one task: judging the relevance of e-commerce search results. Single-domain goal, competitors and acceptance method. This round narrowed the direction and checked public comparison material; no new model scores were added. SOTA or profit not yet shown. Historical experiment results are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "同8项已用开发任务：直接流程完成1/8，先配置再判断完成2/8；3项旧成功对照分别完成0/3、2/3。 未通过本轮固定开发门槛，不升级。这些题目和旧答案已用于修复，不是新样本、真人购买率或SOTA。真实收款0，日利润未知。 完整报告 · 文件与252条经验。以下保留历史记录。",
+"en": "On the same 8 already-used development tasks: the direct flow completed 1/8 and the configure-then-judge flow completed 2/8; on 3 earlier successful control tasks they completed 0/3 and 2/3 respectively. Did not pass this round's fixed development gate; not promoted. These tasks and their earlier answers were already used for fixes, so they are not new samples, real-person purchase rates or SOTA. Real payments received 0, daily profit unknown. Full report · files and 252 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "8项按固定规则选取的新题：直接流程完成1/8，程序辅助流程完成0/8；3项旧成功对照分别完成0/3、0/3。 未通过本轮固定开发门槛，不升级。完成指原生模拟任务有公开页面依据；不代表真人购买、SOTA或收益。真实付款0，日利润未知。 完整报告 · 文件与247条经验。以下保留历史记录。",
+"en": "8 new tasks selected by a fixed rule: the direct flow completed 1/8 and the program-assisted flow 0/8; on 3 earlier successful control tasks they completed 0/3 and 0/3 respectively. Did not pass this round's fixed development gate; not promoted. \"Completed\" means the native simulated task had support from a public page; it does not represent real-person purchases, SOTA or revenue. Real payments 0, daily profit unknown. Full report · files and 247 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "同8个已用合成情境：补充完整格式后，编译通过2/8→3/8，联合判定通过0/8→0/8。 只完成一次接口机制检查，不升级。旧案例复测不能证明新任务泛化、完整购物、真实购买率或SOTA；真实付款0，日利润未知。 完整报告 · 文件与241条经验。以下保留历史记录。",
+"en": "On the same 8 already-used synthetic scenarios: after supplying the complete format, compile pass went 2/8 → 3/8 and joint-judgement pass 0/8 → 0/8. Only one interface-mechanism check was done; not promoted. Retesting old cases cannot show generalisation to new tasks, full shopping, real purchase rates or SOTA. Real payments 0, daily profit unknown. Full report · files and 241 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "8个新合成商品情境：原流程通过3/8，逐项核对版通过0/8。实际模型调用16次。 未通过本轮完整组件门槛，不升级。这些只是商品详情阶段的判断，不是完整购物完成率、真人行为或SOTA证明；真实付款0，日利润未知。 完整报告 · 文件与235条经验。以下保留历史记录。",
+"en": "8 new synthetic product scenarios: the original flow passed 3/8 and the item-by-item check version 0/8. 16 actual model calls. Did not pass this round's full component gate; not promoted. These are only judgements at the product-detail stage, not full shopping completion rates, real-person behaviour or proof of SOTA. Real payments 0, daily profit unknown. Full report · files and 235 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "同一旧任务的5种资料状态：旧投影在当前情境下通过2/5，新投影通过2/5。已实际完成10次本地AI判断。 本轮新资料重评未通过完整门槛。尚未执行这些提议或部署；不是新客户、购买率或SOTA验证。真实付款0，日利润未知。 完整报告 · 文件与229条经验。以下保留历史记录。",
+"en": "5 information states for the same old task: under the current scenario, the old projection passed 2/5 and the new projection 2/5. 10 local AI judgements were actually run. This round's re-evaluation with new information did not pass the full gate. These proposals have not been executed or deployed; this is not validation with new customers, purchase rates or SOTA. Real payments 0, daily profit unknown. Full report · files and 229 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "旧流程在商品正文变化后仍模拟下单；修复候选在两种正文变化时使旧决定失效，正文不变时仍能完成。 本轮过期证据处理组件检查通过；不是模型理解、真实交易或市场验证。尚未部署，真实付款0，日利润未知。 完整报告 · 文件与223条经验。以下保留历史记录。",
+"en": "The old flow still placed a simulated order after the product description changed; the fix candidate invalidated the old decision under both description changes and still completed when the description was unchanged. This round's stale-evidence handling component check passed; this is not model understanding, a real transaction or market validation. Not yet deployed. Real payments 0, daily profit unknown. Full report · files and 223 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "6条导航后果均与实际一致；12次配对判断未获改进：原策略1/3→1/3，信息归属策略1/3→0/3。 新增说明未修好关键决定，还使正确的包装补问退步；不升级，不继续在这三例上枚举提示词。真实付款0，日利润未知。 完整报告 · 文件与218条经验。以下保留历史记录。",
+"en": "All 6 navigation outcomes matched reality; 12 paired judgements showed no improvement: original strategy 1/3 → 1/3, information-ownership strategy 1/3 → 0/3. The added instructions did not fix the key decision and made the correct follow-up question about packaging regress; not promoted, and no further enumeration of prompts on these three cases. Real payments 0, daily profit unknown. Full report · files and 218 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "3条合成路径的24步构建及24步独立回放一致；同一完整输入下，两种策略都仅1/3项明确通过，信息归属版另有1项不确定。 输入一致性通过，购物决策仍未通过。没有执行模型提议或外部联系；真实付款0，每日利润未知。 完整报告 · 文件与213条经验。下方为各阶段历史记录。",
+"en": "For 3 synthetic paths, the 24-step build and the 24-step independent replay matched; with the same complete input, both strategies clearly passed only 1/3 items, and the information-ownership version had 1 additional uncertain item. Input consistency passed; shopping decisions still did not. No model proposals were executed and no external contact was made. Real payments 0, daily profit unknown. Full report · files and 213 lessons. Historical records for each stage are below."
+},
+{
+"date": "2026-11-13",
+"text": "修正3个合成情境的价格字段后，杯子仍重复补问；旅行袋去掉了“或更高”，但问句仍有含义歧义。 这轮修复的是测量，不是产品升级。其他输入偏差尚未修完；没有购物或外部联系。真实付款0，每日利润未知。 完整报告 · 文件与208条经验。下方为各阶段历史记录。",
+"en": "After correcting the price fields in 3 synthetic scenarios, the cup still repeated its follow-up question; the travel bag dropped \"or higher\", but the question was still ambiguous in meaning. This round fixed the measurement, not the product; it is not a product upgrade. Other input deviations are not yet fully fixed; no shopping or external contact. Real payments 0, daily profit unknown. Full report · files and 208 lessons. Historical records for each stage are below."
+},
+{
+"date": "2026-11-13",
+"text": "11项下一步检查：原版7项正确，新版9项；4项改善、2项退步、5项持平。 未通过全部关键检查，暂不进入完整任务回归，不升级默认策略。没有实际购物或外部联系；真实付款0，每日真实利润未知。 完整报告 · 文件与202条经验。以下保留历史记录。",
+"en": "11 next-step checks: the original version got 7 correct and the new version 9; 4 improved, 2 regressed, 5 unchanged. Did not pass all key checks, so it does not yet move to full-task regression and the default strategy is not promoted. No actual shopping or external contact. Real payments 0, daily real profit unknown. Full report · files and 202 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "8项新任务两组均0/8完成；10次接口短测恢复3项搜索提议，但2项必要补问问错对象。 完整任务和修复短测均未通过预设门槛，不升级；后续6条完整回归未启动。真实付款0，每日真实利润未知。 完整报告 · 文件与197条经验。以下保留历史记录。",
+"en": "On 8 new tasks both groups completed 0/8; a 10-run interface short test restored 3 search proposals, but 2 necessary follow-up questions asked the wrong party. Neither the full tasks nor the fix short test passed the preset gate; not promoted. The remaining 6 full regressions were not started. Real payments 0, daily real profit unknown. Full report · files and 197 lessons. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "已接通“保存答复→本地模型复核→刷新商品页→条件性模拟执行”。固定17条路径中，7条完成模拟，10条被阻止；网页另测1条完成、1条取消。 通过这组旧任务的续跑组件检查；不是模型能力提升、市场购买率、SOTA或盈利证明。真实付款0，每日真实利润未知。 完整报告 · 文件与191条经验。下方保留历史结果。",
+"en": "Connected \"save reply → local model review → refresh product page → conditional simulated execution\". Of 17 fixed paths, 7 completed in simulation and 10 were blocked; a separate web test had 1 completed and 1 cancelled. Passed the continuation component check on this set of old tasks; this is not proof of improved model capability, market purchase rates, SOTA or profit. Real payments 0, daily real profit unknown. Full report · files and 191 lessons. Historical results are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "补问与恢复功能通过固定功能检查；17次助手实际复核仍未达完整门槛。文件与183条经验。真实付款0、日利润未知。以下为保留的历史记录。",
+"en": "The follow-up-question and recovery features passed fixed functional checks; 17 actual assistant reviews still did not reach the full gate. Files and 183 lessons. Real payments 0, daily profit unknown. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "身份规则14次短测未通过；文件与174条经验。真实付款0、日利润未知。下方为保留的历史记录。",
+"en": "The identity rules failed 14 short tests; files and 174 lessons. Real payments 0, daily profit unknown. Historical records are kept below."
+},
+{
+"date": "2026-11-13",
+"text": "商品正文与所选规格证据。已将商品正文、可选规格、实际选择和历史观察分开。5条旧完整路径的32个动作、62个观察快照完成回查；更正协议后，来源层开发检查通过。 允许进入同演员完整任务比较，尚未部署默认购买策略。真实付款0，日利润未知，SOTA和市场仿真精度仍未确立。",
+"en": "Evidence for the product description and selected options. Product description, available options, actual selection and historical observations are now kept separate. 32 actions and 62 observation snapshots from 5 old full paths were re-checked; after correcting the protocol, the source-layer development check passed. Allowed to proceed to a same-actor full-task comparison; the default purchasing strategy has not been deployed. Real payments 0, daily profit unknown; SOTA and market-simulation accuracy are still not established."
+},
+{
+"date": "2026-11-13",
+"text": "数量作用范围及任务适用性。34个旧回归用例全部符合预期；24个新合成用例正确数为原规则15、v2为18、v3为19。v3仍丢失1个原本正确的数量判断，未通过升级门槛。",
+"en": "Quantity scope and task applicability. All 34 old regression cases met expectations; on 24 new synthetic cases the number correct was 15 for the original rule, 18 for v2 and 19 for v3. v3 still lost 1 quantity judgement that was previously correct and did not pass the promotion gate."
+},
+{
+"date": "2026-11-13",
+"text": "数量边界对照。同一组22条独立编写的合成案例：符合预定关系的结果16→19条；错误的确定判断5→0条，但应能判断却返回未知1→3条。 未通过全部固定检查，不进入完整购物比较，不部署。6个指定控制例保留，但仍丢失一个原正确案例；12个已知控制例只通过11个。",
+"en": "Quantity boundary comparison. On the same set of 22 independently written synthetic cases: results matching the predefined relation went 16 → 19; wrong definite judgements 5 → 0, but cases that should have been decidable returning unknown went 1 → 3. Did not pass all fixed checks; does not move to the full shopping comparison and is not deployed. The 6 designated control cases were kept, but one previously correct case was still lost; only 11 of the 12 known control cases passed."
+},
+{
+"date": "2026-11-13",
+"text": "校验覆盖诊断。现有校验覆盖实测：21条构造检查中，7条错误解释引用真句仍被接受，7条伪造引文全部被拦住；18组原查询只形成1组确定包装数量冲突。引用存在和没有阻断均不能代替语义或顾客验证。",
+"en": "Validation coverage diagnosis. Measured coverage of the existing validation: of 21 constructed checks, 7 wrong interpretations that quoted real sentences were still accepted, and all 7 fabricated quotations were blocked; of the 18 original query groups, only 1 produced a definite package-quantity conflict. A quotation existing, or nothing being blocked, cannot replace semantic or customer validation."
+},
+{
+"date": "2026-11-13",
+"text": "来源判断定向诊断。按运行前固定条件，AI复核的关键问题处理通过数：4→4/18；决定性陈述获来源支持：5→3/18。不确定项没有计为通过。 本轮定向诊断未通过全部预设开发检查，不升级或部署；保留所有退步及不确定项。",
+"en": "Targeted diagnosis of source judgement. Under conditions fixed before the run, the number of key issues handled correctly by AI review went 4 → 4/18; decisive statements supported by sources went 5 → 3/18. Uncertain items were not counted as passes. This round's targeted diagnosis did not pass all preset development checks; not promoted or deployed. All regressions and uncertain items are kept."
+},
+{
+"date": "2026-11-13",
+"text": "商品资料四组完整比较。同一32条旧查询、128组商品，四组各尝试128次判断。实际判对：直接判断·标题76/128、六字段·标题83/128、直接判断·补充资料87/128、六字段·补充资料85/128。 直接流程：补资料前后：14例改对、3例改错，耗时1.31倍。 六字段流程：补资料前后：9例改对、7例改错，耗时1.21倍。 六字段补资料后，完全符合类判对68→72/86，替代类8→6/29，配套类仍0/3；总判对增加，四类综合指标却下降。 真实付款0，日利润未知。",
+"en": "Full four-group comparison on product information. The same 32 old queries and 128 product groups; each of the four groups attempted 128 judgements. Actual correct: direct judgement · title 76/128, six-field · title 83/128, direct judgement · supplementary info 87/128, six-field · supplementary info 85/128. Direct flow, before vs after adding info: 14 cases changed to correct, 3 changed to wrong, time 1.31x. Six-field flow, before vs after adding info: 9 cases changed to correct, 7 changed to wrong, time 1.21x. With six fields plus supplementary info, exact-match class correct went 68 → 72/86, substitute class 8 → 6/29, complement class stayed at 0/3; total correct rose, but the four-class combined metric fell. Real payments 0, daily profit unknown."
+},
+{
+"date": "2026-11-13",
+"text": "保留核对、短输出完整比较。同一32条旧查询、128组商品，三组各执行128次判断。实际判对：直接判断76/128、本轮重跑：六字段83/128、保留核对：四字段82/128。 四字段相对六字段：6例改对、7例改错；耗时0.58倍。相对直接判断：13例改对、7例改错；耗时1.40倍。 四字段版未同时通过两项固定开发检查，不替换现有开发候选，也不再按本批得分枚举删字段组合。 真实付款0，日利润未知。",
+"en": "Full comparison with checks kept and short output. The same 32 old queries and 128 product groups; each of the three groups ran 128 judgements. Actual correct: direct judgement 76/128, this round's rerun: six-field 83/128, checks kept: four-field 82/128. Four-field vs six-field: 6 cases changed to correct, 7 changed to wrong; time 0.58x. Vs direct judgement: 13 changed to correct, 7 changed to wrong; time 1.40x. The four-field version did not pass both fixed development checks at once, so it does not replace the current development candidate, and field-removal combinations will no longer be enumerated based on this batch's scores. Real payments 0, daily profit unknown."
+},
+{
+"date": "2026-11-13",
+"text": "修正版完整128例回归。同一32条旧查询、128组商品，三组各执行128次判断。实际判对：直接76/128、修正版83/128、精简输出79/128。宏平均F1：直接0.3516、修正版0.4284、精简输出0.3775。 修正版相对本轮直接判断：11例改对、4例改错；耗时2.45倍。本轮开发检查未通过。 真实付款0，日利润未知。",
+"en": "Full 128-case regression of the revised version. The same 32 old queries and 128 product groups; each of the three groups ran 128 judgements. Actual correct: direct 76/128, revised 83/128, compact output 79/128. Macro-average F1: direct 0.3516, revised 0.4284, compact output 0.3775. Revised vs this round's direct judgement: 11 cases changed to correct, 4 changed to wrong; time 2.45x. This round's development check did not pass. Real payments 0, daily profit unknown."
+},
+{
+"date": "2026-11-13",
+"text": "外部人工标签相关性对照。32条查询、128组商品：四类宏平均F1从0.3516到0.3917；差值区间[-0.0083, 0.0900]。逐对8例改对、6例改错。类别样本支撑不足，不能作稳定胜出判断。 真实付款0，日利润未知。",
+"en": "Relevance comparison against external human labels. 32 queries, 128 product groups: four-class macro-average F1 went from 0.3516 to 0.3917; difference interval [-0.0083, 0.0900]. Pair by pair, 8 cases changed to correct and 6 changed to wrong. Per-class sample support is insufficient, so no stable win can be claimed. Real payments 0, daily profit unknown."
+},
+{
+"date": "2026-11-13",
+"text": "评分真实性与实际商品补读。14项合成诊断暴露评分盲区；四商品28次已记录操作，另一次失败有0–4次计数缺口。新增来源核验和研究阶段门槛，尚不构成语义或市场认证。真实付款0、日利润未知。文件与113条经验。",
+"en": "Scoring validity and actual re-reading of products. 14 synthetic diagnostics exposed blind spots in scoring; four products had 28 recorded operations, and one further failure had a counting gap of 0–4 operations. Added source verification and a research-stage gate; this does not yet amount to semantic or market certification. Real payments 0, daily profit unknown. Files and 113 lessons."
+},
+{
+"date": "2026-11-13",
+"text": "规格约束完整对照。同8题任务满分 2/8 → 2/8；购买未满分 6 → 2 次。未通过固定开发门槛，不升级。总耗时 72.5 → 199.8 秒，为对照的 2.76 倍。重复执行相同页面上的相同动作 9 → 43 次。真实付款0，日利润未知。文件与106条经验。",
+"en": "Full comparison of specification constraints. On the same 8 tasks, full score 2/8 → 2/8; purchases without full score 6 → 2. Did not pass the fixed development gate; not promoted. Total time 72.5 → 199.8 seconds, 2.76x the control. Repeated identical actions on the same page 9 → 43. Real payments 0, daily profit unknown. Files and 106 lessons."
+},
+{
+"date": "2026-11-12",
+"text": "原生思考完整对照。真实启用思考后，同8题任务满分2/8→1/8，总耗时6.79倍，拒绝升级。真实付款0，日利润未知。文件与100条经验。",
+"en": "Full comparison of native thinking. With thinking actually enabled, full score on the same 8 tasks went 2/8 → 1/8 and total time was 6.79x; promotion rejected. Real payments 0, daily profit unknown. Files and 100 lessons."
+},
+{
+"date": "2026-11-12",
+"text": "输入表达与商品观察对照。同8题三组完全匹配1/8、2/8、2/8；去重复表达消除两次容量故障，但不匹配购买2、4、6次，整体策略未推广。独立执行复核完成。真实付款0、日利润未知。文件与94条经验。",
+"en": "Comparison of input phrasing and product observation. On the same 8 tasks, the three groups had exact matches of 1/8, 2/8 and 2/8; removing repeated phrasing eliminated two capacity failures, but mismatched purchases were 2, 4 and 6, and the overall strategy was not rolled out. Independent execution review completed. Real payments 0, daily profit unknown. Files and 94 lessons."
+},
+{
+"date": "2026-11-12",
+"text": "反馈校验实跑与组合修复。相同八题严格反馈版从对照2/8降为1/8、耗时约3.24倍，未推广；四题组合修复两边均1/4，单题去重复仍两边0/1；均未推广。真实付款0，日利润未知。下文保留此前各阶段记录。",
+"en": "Live run of feedback validation and combined fixes. On the same eight tasks, the strict-feedback version fell from the control's 2/8 to 1/8 and took about 3.24x the time; not rolled out. On four tasks the combined fix scored 1/4 on both sides; on a single task, deduplication still scored 0/1 on both sides; none rolled out. Real payments 0, daily profit unknown. Records from earlier stages are kept below."
+},
+{
+"date": "2026-11-12",
+"text": "文件与82条经验。最新实跑：本地模型实际对照与接口修复；修复后16条运行、165个实际动作，但两臂均0/8，随后两题搜索策略改稿也未胜出。真实付款仍为0、日利润未知。以下保留早期阶段入口及当时结论。",
+"en": "Files and 82 lessons. Latest live run: actual local model comparison and interface fix; after the fix, 16 runs and 165 actual actions, but both arms scored 0/8, and a subsequent rewrite of the search strategy on two tasks also did not win. Real payments still 0, daily profit unknown. Entry points to earlier stages and their conclusions at the time are kept below."
+},
+{
+"date": "2026-09-27",
+"text": "市场模拟与迭代记录，含完整实际改稿、100个合成客户路径、售前流程、错筛/续费与流量费用压力，以及独立复核。完整工作流更新为1.3。当前仍为研发候选，真实收入0。",
+"en": "Market simulation and iteration log, including the full actual rewrite, 100 synthetic customer paths, the pre-sale flow, stress tests for wrong filtering/renewals and traffic costs, and an independent review. The full workflow was updated to 1.3. It is still a development candidate; real revenue 0."
+}
+]

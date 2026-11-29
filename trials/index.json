@@ -1,0 +1,20 @@
+[
+ {
+  "id": "2026-11-29-first-customers-panel",
+  "product": "Find your first customers page (this site)",
+  "date": "2026-11-29",
+  "kind": "simulated customer panel",
+  "customers": "3 agent personas",
+  "rounds": 2,
+  "result": "Round 1: 0 yes, 2 later, 1 no. Round 2: 0 yes, 3 later; understood 2/3 → 3/3"
+ },
+ {
+  "id": "2026-11-29-vtl-planner",
+  "product": "Virtual Trade Lab promotion planner",
+  "date": "2026-11-29",
+  "kind": "single agent trial",
+  "customers": "1 agent",
+  "rounds": 1,
+  "result": "Works; doesn't say which input to change to break even"
+ }
+]

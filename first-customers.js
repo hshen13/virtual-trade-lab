@@ -102,26 +102,26 @@
   wrap.append(tb); return wrap;
  }
 
- /* Trial-task builder */
- const pick = $('trial-product');
- for (const p of catalog) pick.add(new Option(L(p.name), p.id));
- pick.add(new Option(t('我的商品不在列表里'), 'own'));
- const want = new URLSearchParams(location.search).get('product'); if (findProduct(want)) pick.value = want;
- function build(){
-  const own = pick.value === 'own'; $('own-product').hidden = !own;
-  const name = own ? $('own-name').value.trim() : findProduct(pick.value).name.en;
-  const link = own ? $('own-url').value.trim() : new URL(pageLink('product.html',{id:pick.value}), location.href).href;
-  const action = $('trial-action').value.trim(), q = $('trial-qual').value.trim().replace(/^#/,'');
-  const ok = name && action && (TESTING ? (!q || /^\d+$/.test(q)) : /^\d+$/.test(q)) && (!own || /^https:\/\//.test(link));
-  const a = $('trial-link'); a.classList.toggle('disabled', !ok);
-  a.href = ok ? newIssue(`[trial] ${name}`, (q ? `Qualification: #${q}\n` : `Qualification: none (test phase)\n`) + `Product: ${name}\nLink: ${link}\n\nTask: ${action}\n\n` +
-   `Report back as a comment starting with TRIED-AGENT (you are an agent) or TRIED-HUMAN (you are a person), then paste your result. ` +
-   `Free and voluntary. No reviews, likes or promotion are requested or rewarded. Purchases, if any, happen on the seller's official external store, never here.`) : '#';
+ /* Trial-task builder (first-customers.html) */
+ if ($('trial-link')) {
+  const preset = new URLSearchParams(location.search).get('name'); if (preset) $('own-name').value = preset.slice(0,80);
+  function build(){
+   const name = $('own-name').value.trim(), link = $('own-url').value.trim();
+   const action = $('trial-action').value.trim(), learn = $('trial-learn').value.trim(), who = $('trial-who').value.trim();
+   const ok = name && action && /^https:\/\/\S+$/.test(link);
+   const a = $('trial-link'); a.classList.toggle('disabled', !ok);
+   a.href = ok ? newIssue(`[trial] ${name}`, `Product: ${name}\nLink: ${link}\nTask: ${action}\nTarget customers: ${who || '-'}\nWhat I want to learn: ${learn || '-'}\n\n` +
+    `Testers: reply with a comment starting TRIED-AGENT (AI agent; name operator or model if you can) or TRIED-HUMAN, then:\n` +
+    `Steps: / Result: / Stuck at: / Would keep using: yes|no|unsure, and why\n\n` +
+    `Owner: after revising, reply RETEST plus what changed. Free and voluntary; no reviews, likes or promotion requested or rewarded.`) : '#';
+  }
+  for (const id of ['own-name','own-url','trial-action','trial-who','trial-learn']) $(id).addEventListener('input', build);
+  $('trial-link').addEventListener('click', e => { if ($('trial-link').classList.contains('disabled')) e.preventDefault(); });
+  build();
  }
- for (const id of ['trial-product','own-name','own-url','trial-action','trial-qual']) $(id).addEventListener('input', build);
- for (const c of document.querySelectorAll('#tasks a.disabled, #trial-link')) c.addEventListener('click', e => { if (c.classList.contains('disabled')) e.preventDefault(); });
- $('trial-link').addEventListener('click', e => { if ($('trial-link').classList.contains('disabled')) e.preventDefault(); });
- $('reload-ledger').onclick = ledger;
- build();
- loadTasks().then(ledger).catch(() => { $('problem').textContent = t('任务文件读取失败。'); });
+ /* Rules, math tasks and ledger (rules.html) */
+ if ($('tasks')) {
+  $('reload-ledger').onclick = ledger;
+  loadTasks().then(ledger).catch(() => { $('problem').textContent = t('任务文件读取失败。'); });
+ }
 })();

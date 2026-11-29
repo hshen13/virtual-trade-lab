@@ -1,0 +1,1387 @@
+[
+{
+"n": 1,
+"text": "同题、同条件比较新旧方案；评分标准变了就重新评双方，不跨协议报涨分。",
+"en": "Compare old and new approaches on the same problems under the same conditions. If the scoring standard changes, re-score both; don't report score gains across different protocols."
+},
+{
+"n": 2,
+"text": "好总分会掩盖局部退步。本轮访问预测改善，却掩盖条件购买预测变差；定位后保留访问组件，恢复简单消费基线。",
+"en": "A good overall score can hide local regressions. This round, better visit prediction masked worse conditional purchase prediction. After locating the cause, we kept the visit component and restored the simple spending baseline."
+},
+{
+"n": 3,
+"text": "合法生成不等于真实校准。没有负金额、预算不超支、账本守恒，是最低约束，不能证明愿意付钱。",
+"en": "Valid generated data is not real calibration. No negative amounts, no budget overruns and a balanced ledger are minimum constraints; they don't prove anyone is willing to pay."
+},
+{
+"n": 4,
+"text": "测试看过就已消耗；改模型、随机种子、目录、评审名，不能获得新的独立证据。",
+"en": "A test is used up once you've looked at it. Changing the model, random seed, directory or reviewer name does not produce new independent evidence."
+},
+{
+"n": 5,
+"text": "真实资料也有适用范围。历史既有客户、邮件营销、两周总消费，不能直接转成中国新Skill的点击、订单、退款或日收入。",
+"en": "Real data also has a limited scope. Historical existing customers, email marketing and two-week total spending can't be converted directly into clicks, orders, refunds or daily income for a new skill in China."
+},
+{
+"n": 6,
+"text": "先算增量，再算全部成本；现金贡献与扣除获客、维护、售后劳动后的利润分开。费用缺失就明确未知。",
+"en": "Calculate the incremental effect first, then all costs. Keep cash contribution separate from profit after customer acquisition, maintenance and after-sales labour. If a cost is missing, state clearly that it is unknown."
+},
+{
+"n": 7,
+"text": "用最短可推翻假设的实验，再跑完整交付；失败产物、消耗过的数据和未通过门槛都保留。",
+"en": "Run the shortest experiment that could falsify the hypothesis before running the full delivery. Keep failed artifacts, consumed data and gates that were not passed."
+},
+{
+"n": 8,
+"text": "技术测试、行为仿真、真人接受、实际收款、法律税务是不同证据，不能借一个通过代替另一个。",
+"en": "Technical tests, behavioural simulation, acceptance by real people, actual payment received, and legal and tax matters are different kinds of evidence. One passing can't stand in for another."
+},
+{
+"n": 9,
+"text": "个体预测更准不保证总收入更准。新时间检验里LightGBM的个人误差较低，预测总额却低估24.3%；一个窗口里简单方法接近总额，也不能证明长期精度。",
+"en": "More accurate individual predictions don't guarantee a more accurate total revenue. In a new time-based test, LightGBM had lower individual error but underestimated the predicted total by 24.3%. A simple method coming close to the total in one window doesn't prove long-term accuracy either."
+},
+{
+"n": 10,
+"text": "数据窗口的消耗状态必须跟随来源、时间及客户口径，不能跟随输出目录；换目录或重跑不会产生新的验证。",
+"en": "Whether a data window has been consumed must follow its source, time period and customer definition, not the output directory. Changing directories or rerunning does not produce new validation."
+},
+{
+"n": 11,
+"text": "改数值算法和改统计目标要分开。修复浮点问题不能偷偷换金额单位下的惩罚；新目标另存候选，旧失败保留。",
+"en": "Keep changes to the numerical algorithm separate from changes to the statistical objective. Fixing a floating-point problem must not quietly swap in a different penalty in amount units. Save a new objective as a separate candidate and keep the old failure."
+},
+{
+"n": 12,
+"text": "“生成出来的钱”未必有有限均值。逐类检查没有复购的客户，不能只保留好算的人；模拟区间不能漏掉模型不确定性后冒充现实精度。",
+"en": "\"Generated money\" may not have a finite mean. Check customers with no repeat purchases class by class instead of keeping only the ones that are easy to compute. Simulation intervals must not leave out model uncertainty and then pass themselves off as real-world precision."
+},
+{
+"n": 13,
+"text": "个人区间覆盖好，也可能完全漏掉全体客户总额。共同时间变化不能被许多独立模拟的平均抵消；既要看个人分布，也要看总量、跨期稳定性和区间覆盖。",
+"en": "Good individual interval coverage can still completely miss the total across all customers. Shared changes over time are not cancelled out by averaging many independent simulations. Look at individual distributions, and also at totals, stability across periods and interval coverage."
+},
+{
+"n": 14,
+"text": "先按数据日期排除已用年度，再重拟合每个截止日；同商户未读历史回测不是新店验证，更不是前瞻营业结果。",
+"en": "First exclude already-used years by data date, then refit at each cutoff date. A backtest on the same merchant's unread history is not validation for a new store, let alone a forward-looking business result."
+},
+{
+"n": 15,
+"text": "整体分布得分提高仍需拆分买者与未买者。新年度约94.4%的金额分布改善来自少给未购买者预测消费；不能因此说付费客户的金额也已预测准确。",
+"en": "An improved overall distribution score still needs to be split into buyers and non-buyers. About 94.4% of the improvement in the amount distribution for the new year came from predicting less spending for non-buyers. That doesn't mean amounts for paying customers are now predicted accurately."
+},
+{
+"n": 16,
+"text": "用动态模型不保证更准；宽分组可能抹掉个人差异。日级静态总额只错−4.8%，却由购买次数高估19.7%与金额/次数比值低20.5%相抵；另一窗口又高估64.3%。",
+"en": "A dynamic model isn't guaranteed to be more accurate, and broad grouping can erase individual differences. The daily static total was off by only −4.8%, but only because a 19.7% overestimate of purchase count offset a 20.5% underestimate of the amount-per-purchase ratio. In another window it overestimated by 64.3%."
+},
+{
+"n": 17,
+"text": "客户状态必须随每天历史更新，不能按最终画像倒填过去；联合模拟保留日期和客户间的依赖，不能靠独立抽样制造窄总额区间。",
+"en": "Customer state must be updated with each day's history, not backfilled from the final profile. Joint simulation preserves dependence across dates and between customers; narrow total intervals must not be manufactured through independent sampling."
+},
+{
+"n": 18,
+"text": "不可变封存应只包含不会继续写的产物；本轮进度日志误入封存，事后精确重建与未来修复分开记录，不能偷偷换掉原hash。",
+"en": "An immutable archive should contain only artifacts that will not be written to again. This round, a progress log got into the archive by mistake. Record the exact after-the-fact reconstruction separately from future fixes, and don't quietly replace the original hash."
+},
+{
+"n": 19,
+"text": "算法稳定不等于行为机制被识别。个体日级模型恢复了粗分组损失，但拟合几乎退化为不流失，多个参数组合预测一致；不能据此声称识别了客户流失。",
+"en": "Algorithmic stability doesn't mean the behavioural mechanism has been identified. The individual daily model recovered the loss from coarse grouping, but the fit nearly degenerated to no churn, and several parameter combinations gave identical predictions. This can't be used to claim customer churn has been identified."
+},
+{
+"n": 20,
+"text": "小幅开发涨分仍要检查所有指标和跨期稳定性。新模型金额CRPS改善约0.48%，总金额仍低估约30%，不能升级收入预测。",
+"en": "Small score gains in development still require checking every metric and stability across periods. The new model improved amount CRPS by about 0.48% but still underestimated total amount by about 30%, so it can't be promoted for revenue prediction."
+},
+{
+"n": 21,
+"text": "扣完成本算出正收益，不代表有钱启动。本轮同一批20次意向旧净304积分，初资0实际无法启动；托管、可用款、退款义务和现金费用必须分别记账。",
+"en": "A positive return after costs doesn't mean there's money to start with. This round, the same batch of 20 intents showed an old net of 304 credits, yet with zero starting capital it couldn't actually start. Escrow, available funds, refund obligations and cash fees must be accounted for separately."
+},
+{
+"n": 22,
+"text": "最低初资不能只看转账最低点，还要算退款处理中的资金预留；但零成本工作不增加现金约束。资金证书只对固定路径与观察期成立，不等于真实生意的最优本金。",
+"en": "Minimum starting capital can't be judged from the lowest transfer point alone; you also need to reserve funds for refunds being processed. Zero-cost work, however, adds no cash constraint. A capital certificate holds only for a fixed path and observation period; it is not the optimal capital for a real business."
+},
+{
+"n": 23,
+"text": "退款等待不能在付款后从统计中消失。最早可处理时间、平台承诺和法定期限要区分；期末未付与已经付清的处理耗时分别保留。",
+"en": "Refund waits must not drop out of the statistics once payment is made. Distinguish the earliest time a refund can be processed, the platform's commitment and the statutory deadline. Keep processing times for refunds still unpaid at the end of the period separate from those already paid."
+},
+{
+"n": 24,
+"text": "有限工时、晚到账退款能改变可执行订单数，但固定意向不会自动随体验改变；单向执行检查不是已校准的客户反馈闭环。",
+"en": "Limited working hours and late-arriving refunds can change how many orders can be executed, but fixed intents don't automatically change with the experience. A one-way execution check is not a calibrated customer feedback loop."
+},
+{
+"n": 25,
+"text": "一张静帧通过不能代替整段交付。本轮补全120帧时，先统一动画时间再比较材质，避免把不同帧的正常发光变化错判为修改失误。",
+"en": "One still frame passing can't replace the full delivery. When completing 120 frames this round, we first aligned the animation timing before comparing materials, so that normal glow changes between frames weren't mistaken for editing errors."
+},
+{
+"n": 26,
+"text": "“回执写着通过”不能触发验收。绑定已知生产报告、实际成片与原帧文件，强制执行时钟采用实测阶段；哈希一致仍不等于第三方认证或真人接受。",
+"en": "\"The receipt says passed\" can't trigger acceptance. Bind it to the known production report, the actual rendered video and the original frame files, and use measured stages for the enforced execution clock. Matching hashes still aren't third-party certification or acceptance by real people."
+},
+{
+"n": 27,
+"text": "机器内部耗时和外层脚本计时不能重复相加。成功阶段、失败排查、原始资产与人工分别记；遗漏未知不能记0，也不能由一段短片计算全天利润。",
+"en": "Time measured inside the machine and timing from the outer script must not be added together. Record successful stages, failure debugging, original assets and human labour separately. Unknown omissions can't be recorded as 0, and a full day's profit can't be calculated from one short clip."
+},
+{
+"n": 28,
+"text": "失败恢复先保住已成功的工件。封装检查误把编码标识当分辨率后，本轮按哈希复用影片、复查另存，保留旧错误；没有重渲来掩盖失败。",
+"en": "In failure recovery, protect the artifacts that already succeeded first. After the container check mistook a codec identifier for a resolution, this round reused the video by hash, saved the recheck separately and kept the old error. We did not re-render to cover up the failure."
+},
+{
+"n": 29,
+"text": "前单退款可阻止后单，是明确设置的执行条件，不是测得的复购概率。重复回放一份生产记录不能变成多个顾客、多个独立样本或真实付费证据。",
+"en": "An earlier order's refund blocking a later order is an execution condition we set explicitly, not a measured repurchase probability. Replaying one production record repeatedly can't become multiple customers, multiple independent samples or evidence of real payment."
+},
+{
+"n": 30,
+"text": "真实网页记录也可能位于动作之后。先核对前态，再排除当前与未来页面、答案驱动的AI解释；不能用数据真实性掩盖时间泄漏。",
+"en": "Real web logs may also be recorded after the action. Check the prior state first, then exclude current and future pages and answer-driven AI explanations. Data being real doesn't cover up time leakage."
+},
+{
+"n": 31,
+"text": "已完整命名的页面元素不能再次拼接父路径。解析覆盖缺陷必须与行为预测失败分开记录。",
+"en": "Page elements that are already fully named must not have their parent path concatenated again. Record parsing-coverage defects separately from behaviour-prediction failures."
+},
+{
+"n": 32,
+"text": "未知搜索词不能删掉，也不能只对候选算未知、对基线算已知。相同支持域和标签含义是公平比较的前提。",
+"en": "Unknown search terms can't be deleted, nor counted as unknown only for the candidate and as known for the baseline. The same support set and the same label meanings are prerequisites for a fair comparison."
+},
+{
+"n": 33,
+"text": "最大概率动作与按概率抽样不是一回事。均匀候选按首项打破平局会始终离开；较高猜中率不等于模拟出购物旅程。",
+"en": "Taking the highest-probability action is not the same as sampling by probability. With uniform candidates, breaking ties by taking the first item always means leaving. A higher hit rate doesn't mean a shopping journey has been simulated."
+},
+{
+"n": 34,
+"text": "模型概率更准仍可能选不中任何商品。拆看每类动作、支持范围、校准与付款证据；给定真实前态的一步预测不冒充自主多步体验。",
+"en": "More accurate model probabilities can still fail to pick any product. Break down each action type, support coverage, calibration and payment evidence. A one-step prediction given the real prior state must not pose as an autonomous multi-step experience."
+},
+{
+"n": 35,
+"text": "分层模型改变“何时看商品”，不等于改进商品间排序。本轮旧排序不变，只新增3次商品命中；总体涨分不能包办每个组件的进步。",
+"en": "A hierarchical model changing \"when to look at products\" doesn't improve the ranking between products. This round, the old ranking was unchanged, with only 3 extra product hits. An overall score gain can't account for progress in every component."
+},
+{
+"n": 36,
+"text": "提前拒绝请求后立刻断开，可能丢掉已经发出的错误响应。用真实网络复现并有界收尾，保留大小、来源和权限检查；不能靠偶然重跑通过代替修复。",
+"en": "Disconnecting immediately after rejecting a request early can lose an error response that was already sent. Reproduce it on a real network and shut down within bounds, keeping the size, origin and permission checks. A lucky passing rerun is no substitute for a fix."
+},
+{
+"n": 37,
+"text": "标题中的金额不一定是售价，重复名称也不一定是同一商品实例。明确字段、可见范围与歧义必须保留，不能用看似合理的价格污染行为特征。",
+"en": "An amount in a title isn't necessarily the selling price, and a repeated name isn't necessarily the same product instance. Keep explicit fields, visible scope and ambiguities; don't contaminate behavioural features with plausible-looking prices."
+},
+{
+"n": 38,
+"text": "商品排序组件通过不能代替完整顾客行为通过。本轮条件排序从11.68%到18.00%，购买按钮概率完全没变，不能说付费意愿预测改善。",
+"en": "The product-ranking component passing can't replace full customer behaviour passing. This round, conditional ranking went from 11.68% to 18.00%, while the Buy-button probability didn't change at all. We can't say willingness-to-pay prediction improved."
+},
+{
+"n": 39,
+"text": "保持猜中率和概率损失各自的分母。无法表达的目标仍算猜错；只在支持目标上定义的条件损失不能宣传成所有任务的成绩。",
+"en": "Keep separate denominators for hit rate and probability loss. Targets that can't be expressed still count as misses. A conditional loss defined only on supported targets can't be advertised as a score across all tasks."
+},
+{
+"n": 40,
+"text": "检索前先检查词库覆盖。真实下一搜索词仅2.81%在训练词库，继续调匹配分数无法覆盖大量新查询；失败建议与其对照照实保存。",
+"en": "Check vocabulary coverage before retrieval. Only 2.81% of real next search terms were in the training vocabulary, so further tuning of match scores can't cover the many new queries. Save the failed suggestions and their comparison exactly as they are."
+},
+{
+"n": 41,
+"text": "连续执行的缺页停机不是客户流失。本轮约95%轨迹因环境或动作支持不足停下，最长2步；该证据要求补环境，不能据此计算转化与收益。",
+"en": "Execution stopping on missing pages is not customer churn. This round, about 95% of trajectories stopped because environment or action support was insufficient, after at most 2 steps. This evidence calls for fixing the environment; it can't be used to calculate conversion or revenue."
+},
+{
+"n": 42,
+"text": "工程重放正确和市场仿真正确要分开。527步全部复核一致，只证明程序按保存模型和随机数执行；训练图中的已知后继不证明现实反事实行为。",
+"en": "Correct engineering replay and correct market simulation are separate things. All 527 steps rechecked as consistent, which only proves the program ran with the saved model and random numbers. Known successors in the training graph don't prove real-world counterfactual behaviour."
+},
+{
+"n": 43,
+"text": "公开仓库不等于可商用。UserArena与OpenApps有非商业限制；成熟环境也可能省略评论、随机预算、填补售价。选型要核许可与数据生成方式，不能只看论文规模。",
+"en": "A public repository doesn't mean commercial use is allowed. UserArena and OpenApps have non-commercial restrictions. Mature environments may also omit reviews, randomise budgets or fill in selling prices. When choosing one, check the licence and how the data was generated, not just the scale of the paper."
+},
+{
+"n": 44,
+"text": "检索分数的正负不等于有没有匹配词。BM25高频词可得负分，按正分过滤会吞掉真实命中；先定义候选资格，再排序，保存修复前反例。",
+"en": "Whether a retrieval score is positive or negative is not the same as whether any terms match. High-frequency terms in BM25 can score negative, and filtering by positive score will swallow real hits. Define candidate eligibility first, then rank, and save the counterexamples from before the fix."
+},
+{
+"n": 45,
+"text": "用户看不见的状态变化会破坏体验。选中规格必须在页面上反馈；修显示层时保持原行为记录和任务分不变，用逐步回放核对。",
+"en": "State changes that users can't see break the experience. A selected option must be reflected on the page. When fixing the display layer, keep the original behaviour logs and task scores unchanged, and verify with step-by-step replay."
+},
+{
+"n": 46,
+"text": "完整任务得满分仍不证明想买。1000商品子集实际只有13个适配目标，预算还由环境生成；两段操作只是环境兼容证据，不能据此估购买率或利润。",
+"en": "A perfect score on a complete task still doesn't prove intent to buy. The 1000-product subset actually had only 13 suitable targets, and budgets were generated by the environment. Two operation sequences are only evidence of environment compatibility; they can't be used to estimate purchase rate or profit."
+},
+{
+"n": 47,
+"text": "接口能执行不代表模型读懂页面。商品标题与执行ID必须分开，旧金额解析还可能污染意图；更换输入表达后，旧校准结论不能自动继承。",
+"en": "An interface that executes doesn't mean the model understands the page. Product titles must be kept separate from execution IDs, and the old amount parsing can also contaminate intent. After the input representation changes, old calibration conclusions can't be inherited automatically."
+},
+{
+"n": 48,
+"text": "先检查模型是否看得见影响购买的因素。本轮同一详情页从0.01美元改到10,000美元、或换成不相干标题，动作概率完全不变；这样的模型不能用于定价和体验收益预测。",
+"en": "First check whether the model can even see the factors that affect buying. This round, changing the same detail page from $0.01 to $10,000, or swapping in an unrelated title, left action probabilities completely unchanged. A model like this can't be used for pricing or for predicting revenue from the experience."
+},
+{
+"n": 49,
+"text": "更多随机种子不会变成更多客户。两个已见任务产生34条轨迹仍只有两个任务；未知动作停止不是顾客放弃，重复运行没有提供新市场样本。",
+"en": "More random seeds don't turn into more customers. 34 trajectories from two seen tasks are still only two tasks. Stopping on an unknown action is not a customer giving up, and repeated runs provide no new market samples."
+},
+{
+"n": 50,
+"text": "上游HTML结构错误也会改变模型输入。标题错闭合把售价吞入标题，映射测试全通过也没发现；增加真实页面语义断言，修复另跑并保留旧分布与源码。",
+"en": "Errors in upstream HTML structure can also change model input. A wrongly closed title tag swallowed the selling price into the title, and the mapping tests all passed without catching it. Add semantic assertions on real pages, run the fix separately, and keep the old distribution and source code."
+},
+{
+"n": 51,
+"text": "固定全文搜索是外部干预。后续策略自主执行不能被说成模型自行发现需求、生成搜索或产生购买意愿；规则对照也不能冒充强生成式Agent。",
+"en": "A fixed full-text search is an external intervention. The policy executing on its own afterwards can't be described as the model discovering needs, generating searches or forming purchase intent by itself. A rule-based comparison can't pose as a strong generative agent either."
+},
+{
+"n": 52,
+"text": "同一会话编号可能重复出现终点。过去字段虽非未来泄漏，仍可能属于另一段购物；在结束、缺步、新查询处明确重置，不能靠编号假定连续体验。",
+"en": "The same session ID may reach an end point more than once. Past fields aren't future leakage, but they may belong to a different shopping session. Reset explicitly at endings, missing steps and new queries instead of assuming a continuous experience from the ID."
+},
+{
+"n": 53,
+"text": "详情状态若同样加到每个候选的线性分数，会在softmax里抵消。应进入行为类别或与动作交互，并用实际输入变化检查有没有影响决策。",
+"en": "If detail-page state is added equally to every candidate's linear score, it cancels out in the softmax. It should feed into the behaviour category or interact with the action, and actual input changes should be used to check whether it affects decisions."
+},
+{
+"n": 54,
+"text": "语义相似度不是条件满足证明。无麸质与含麸质、12盒与1盒仍可能非常相似；明确数量、已选规格、标价、未知总价需要独立证据核对。",
+"en": "Semantic similarity isn't proof that a condition is met. Gluten-free and gluten-containing, or 12 boxes and 1 box, can still be very similar. Explicit quantities, selected options, listed prices and unknown totals need independent evidence to verify."
+},
+{
+"n": 55,
+"text": "概率开始变化仍不证明市场真实。新模型对不相干标题反而提高Buy概率；观察性下一动作评分改善不能自动变成价格或产品干预的因果结论。",
+"en": "Probabilities starting to change still doesn't prove the market is realistic. The new model actually raised the Buy probability for an unrelated title. Improved observational next-action scores can't automatically become causal conclusions about price or product interventions."
+},
+{
+"n": 56,
+"text": "更复杂组件不一定值得维护。详情字段改善了开发概率评分，但额外语义模型相对便宜字段版的差异区间跨0；保留比较，不能把整体增益全归给新模型或按局部涨分自动升级。",
+"en": "A more complex component isn't necessarily worth maintaining. Detail fields improved the development probability score, but the difference interval for the extra semantic model versus the cheap field-only version crossed 0. Keep the comparison; don't credit the whole gain to the new model or promote it automatically on a local score gain."
+},
+{
+"n": 57,
+"text": "候选表达后的标签不等于原始意图。旧未知训练标签89.67%其实是新搜索词；重分标签后必须同题评价，不能把更容易的类别命中率和旧完整动作准确率比涨幅。",
+"en": "Labels after candidate representation are not the original intent. 89.67% of the old \"unknown\" training labels were actually new search terms. After relabelling, evaluate on the same problems, and don't compare the hit rate on an easier category with the old full-action accuracy to claim a gain."
+},
+{
+"n": 58,
+"text": "短查询不是天然更好。同一13任务实际比较中，首名词和内容词都没胜过全文；一个旧页面的较低未知概率不能代替真实检索和下游执行。保留数量、单位等具体需求，先测再删。",
+"en": "Short queries aren't inherently better. In a real comparison on the same 13 tasks, neither the first noun nor the content words beat the full text. A lower unknown probability on one old page can't replace real retrieval and downstream execution. Keep specific requirements such as quantity and units; test before deleting."
+},
+{
+"n": 59,
+"text": "成熟基线也可能有更强输入。WebShop某些搜索分支读取内部query/attributes；不能拿隐藏目标当成自己从可见页面推理出来的能力，必须统一观察范围。",
+"en": "Mature baselines may also have stronger inputs. Some WebShop search branches read the internal query/attributes. You can't present a hidden target as your own ability to reason from the visible page; the observation scope must be the same."
+},
+{
+"n": 60,
+"text": "规格执行可用小改动取得可复核收益：保持前两步页面与动作一致，明确规格选择使完全匹配1→9/13、增加13次操作。环境满分仍可能缺未指定的尺码，不能当实际可交付订单或购买意愿。",
+"en": "Option execution can gain verifiable benefits from small changes. Keeping the pages and actions of the first two steps identical, explicit option selection raised exact matches from 1→9/13 while adding 13 operations. A perfect environment score may still lack an unspecified size, so it can't be treated as an actually deliverable order or as purchase intent."
+},
+{
+"n": 61,
+"text": "文字包含不等于证据包含。“蓝色或浅蓝色”不能因后者标签更长就选后者；按实际出现位置判断嵌套，并给包装回退共用否定保护。修复后重算相同计划不等于新增环境轨迹，旧错误和旧执行必须分别保留。",
+"en": "Text containment is not evidence containment. For \"blue or light blue\", don't pick the latter just because its label is longer; judge nesting by where the text actually occurs, and give the packaging fallback the same negation protection. Recomputing the same plan after a fix doesn't add new environment trajectories; old errors and old executions must be kept separately."
+},
+{
+"n": 62,
+"text": "任务满分可能遗漏下单信息。旧9条满分里3条仍有未观察选择的规格组；缺多个尺码与只有单选但未观察默认要分开。提示缺口不等于证明控件必填、订单无效或客户拒买。",
+"en": "A perfect task score can still miss information needed to place the order. Of the old 9 perfect-score runs, 3 still had option groups whose selection was never observed. Missing several sizes must be distinguished from having only a single choice whose default wasn't observed. Flagging a gap doesn't prove the control is required, the order is invalid or the customer refuses to buy."
+},
+{
+"n": 63,
+"text": "族标题不随变体更新不必然错货。需要结合已选状态与补充说明：一套与1pcs在本例有包装映射，在其他产品不能直接等同。保守停下也需记录依据及误停代价，不把停止越多当质量越高。",
+"en": "A family title that doesn't update with the variant doesn't necessarily mean the wrong item. It has to be read together with the selected state and supplementary notes: in this example \"one set\" and \"1pcs\" have a packaging mapping, but they can't be equated directly for other products. Conservative stopping also needs its grounds and the cost of wrongful stops recorded; stopping more often doesn't mean higher quality."
+},
+{
+"n": 64,
+"text": "可选项填齐、需求有证据、商家声明可信、顾客愿意付款是不同判断。本轮发膜和止汗霜选齐仍待变体确认；大学名与混色的合理解释也不是用户已经接受。",
+"en": "Having every option filled, evidence for the need, credible merchant claims and a customer willing to pay are different judgments. This round, the hair mask and antiperspirant cream had all options selected but still await variant confirmation. A reasonable interpretation of a university name and mixed colours is not the user having accepted it either."
+},
+{
+"n": 65,
+"text": "动作文字不是执行证据。独立反例发现executed=false仍可能被重建为已选；显式失败必须优先，只在已绑定的成功后写日志契约中接受缺省标记。修复回查旧轨迹不增加顾客或环境动作数。",
+"en": "Action text is not execution evidence. An independent counterexample found that executed=false could still be reconstructed as selected. Explicit failures must take precedence, and a missing marker is accepted only under the log contract written after a bound success. Rechecking old trajectories after the fix adds no customers and no environment actions."
+},
+{
+"n": 66,
+"text": "连接测试不等于动作契约测试。一次能输出JSON的回声请求通过后，完整运行仍256次只输出裸search；先在旧页面检查实际搜索词、可见点击及停止参数，再用新任务。",
+"en": "A connection test is not an action-contract test. After an echo request that could output JSON passed, the full run still output a bare search 256 times. First check the actual search terms, visible clicks and stop parameters on old pages, then move on to new tasks."
+},
+{
+"n": 67,
+"text": "文档、对应版本源码和真实返回要一起核对。按文档误判参数形状的尝试失败后，源码证明旧形状受支持；错误归因和失败请求保留，不能只写最后修好的故事。",
+"en": "Check the documentation, the source code for the matching version and the real responses together. After an attempt failed because the parameter shape was misjudged from the docs, the source code showed the old shape was supported. Keep the misattribution and the failed requests; don't write up only the story of the final fix."
+},
+{
+"n": 68,
+"text": "输出约束也会损坏JSON边界。本轮自定义正则允许原始引号进入参数，换标准JSON字符串规则后，再由完整schema和执行检查分别拦截缺字段、空白及保留字符；不自动替模型补查询。",
+"en": "Output constraints can also break JSON boundaries. This round, a custom regex let raw quotes into parameters. After switching to the standard JSON string rule, the full schema and execution checks separately caught missing fields, whitespace and reserved characters. Queries are not filled in automatically on the model's behalf."
+},
+{
+"n": 69,
+"text": "复用已装依赖不能把整个全局包目录带入隔离环境。本轮因此误加载不兼容的科学计算包，在首次模型调用前失败；只隔离所需包及版本，并把启动失败与策略失败分开。",
+"en": "Reusing installed dependencies must not drag the entire global package directory into an isolated environment. This round, that mistakenly loaded an incompatible scientific computing package, which failed before the first model call. Isolate only the packages and versions you need, and keep startup failures separate from policy failures."
+},
+{
+"n": 70,
+"text": "写了“记住排除项、继续比较”不等于实际执行。两题短复测仍全停下，第一题还停得更早；少点击不自动等于更高效率，必须同时看问题是否解决。",
+"en": "Writing \"remember exclusions, keep comparing\" doesn't mean it actually happens. In a short two-task retest both still stopped, and the first stopped even earlier. Fewer clicks don't automatically mean more efficiency; you must also check whether the problem was solved."
+},
+{
+"n": 71,
+"text": "可引用的价格也可能被判错。候选将22.99美元标为满足低于20美元；引用存在、单位可比、数值约束满足必须分别验证，不能信任模型生成的supported标签。",
+"en": "A price that can be cited can still be judged wrongly. A candidate marked $22.99 as satisfying \"under $20\". That a citation exists, that units are comparable and that numeric constraints are met must each be verified separately; don't trust the supported label the model generates."
+},
+{
+"n": 72,
+"text": "失败请求没返回token不等于没有成本。本轮一臂早期8次请求全部失败，记录token为0，却用时25.6秒、同期显卡耗电约0.284Wh；耗时、已知用量、未知成本要分别记录。",
+"en": "A failed request returning no tokens doesn't mean it cost nothing. This round, the first 8 requests in one arm all failed and recorded 0 tokens, yet took 25.6 seconds while the GPU used about 0.284Wh over that period. Record time, known usage and unknown costs separately."
+},
+{
+"n": 73,
+"text": "同一小模型的提示对照不能冒充最强方法。接口修好后的两臂均0/8，证据版从115减至50个动作仍未完成任务，不能报体验胜出、购买率或日利润。已曝光需求在零动作失败后也不能重新叫未知测试。",
+"en": "A prompt comparison on the same small model can't pose as the strongest method. After the interface was fixed, both arms scored 0/8; the evidence version cut actions from 115 to 50 but still didn't complete the tasks, so we can't report a better experience, purchase rate or daily profit. Needs that have already been exposed can't be relabelled as an unknown test after a zero-action failure."
+},
+{
+"n": 74,
+"text": "强制挡住诊断不能证明模型学会了。本轮严格版接受诊断为0，但完全匹配2/8降至1/8；必须先看任务和配对退步，不能拿过滤结果宣传能力。",
+"en": "Forcibly blocking diagnoses doesn't prove the model has learned. This round, the strict version accepted 0 diagnoses, but exact matches fell from 2/8 to 1/8. Look at tasks and paired regressions first; don't advertise capability on the strength of filtering results."
+},
+{
+"n": 75,
+"text": "引文原样、算术正确与语义满足不同。正确的“35.99 < 40.00”因不是商品原句反复被挡；逐字引用通过后又将10×6.5当6×4。把程序来源记录与实际需求核对分开，反馈应指向可执行修正。",
+"en": "Verbatim quotation, correct arithmetic and semantic satisfaction are different things. A correct \"35.99 < 40.00\" was repeatedly blocked because it wasn't an original sentence from the product; once verbatim quoting passed, the model then treated 10×6.5 as 6×4. Keep programmatic provenance records separate from checks against the actual requirement, and make feedback point to a correction that can be acted on."
+},
+{
+"n": 76,
+"text": "更少点击可能更慢。反馈版21次动作低于对照32次，但66次无环境进展的返工使总耗时从116.014秒增至376.230秒。测全部决策和耗时，不能只测点击数。",
+"en": "Fewer clicks can be slower. The feedback version's 21 actions were fewer than the control's 32, but 66 rounds of rework with no progress in the environment raised total time from 116.014 seconds to 376.230 seconds. Measure every decision and the time taken, not just clicks."
+},
+{
+"n": 77,
+"text": "反馈后错误码消失可能是换一种错误或撤回声明。本轮66次阻断后的下一决策仍试同一动作，56次再被挡；只报“错误码消失23次”会误称已经纠错。",
+"en": "An error code disappearing after feedback may just mean a different error or a withdrawn claim. This round, after 66 blocks the next decision still tried the same action and was blocked again 56 times. Reporting only \"error code disappeared 23 times\" would falsely claim the errors were corrected."
+},
+{
+"n": 78,
+"text": "数字的词界也会破坏真实需求。实际“size 8.”因句尾句点被旧规则漏识别；新版本区分终止标点、小数8.5、逗号小数和范围8-10，旧冻结文件保留。合成单元测试通过后仍要复查真实失败页。",
+"en": "Word boundaries around numbers can also break real requirements. A real \"size 8.\" was missed by the old rule because of the sentence-ending period. The new version distinguishes terminal punctuation, the decimal 8.5, comma decimals and the range 8-10, and the old frozen file is kept. Even after synthetic unit tests pass, recheck the real failure pages."
+},
+{
+"n": 79,
+"text": "生成前超出上下文不是客户退出。实际第8题在生成前的容量检查失败；页面选项重复元数据和原始请求须保留，不能删掉该题或把未记录的精确词元数补成已测。",
+"en": "Exceeding the context before generation is not a customer leaving. The actual 8th task failed the capacity check before generation. Keep the duplicated option metadata on the page and the original request; don't delete the task, and don't fill in an exact token count that wasn't recorded as if it had been measured."
+},
+{
+"n": 80,
+"text": "已经选对规格也可能无法完成任务。本轮模型选对old world style后重复点击已选口味；两个流程各有25次页面不变动作。状态推进和语义符合要分别记录，别只统计动作合法。",
+"en": "Even with the right option selected, the task may still not get done. This round, the model correctly selected old world style, then kept clicking the flavour that was already selected; the two flows each had 25 actions that left the page unchanged. Record state progress and semantic fit separately; don't just count whether actions are valid."
+},
+{
+"n": 81,
+"text": "从执行选项中去掉无进展动作，只能解决该循环。本轮单题从16步/42.175秒变4步/8.487秒，却从耗尽步数变成提前放弃，仍0/1完成。既不能把少步骤当质量胜出，也不能把“不合适”的模型备注当市场事实。",
+"en": "Removing no-progress actions from the executable options only fixes that particular loop. This round, a single task went from 16 steps/42.175 seconds to 4 steps/8.487 seconds, but switched from running out of steps to giving up early, still with 0/1 completed. Fewer steps can't be counted as a quality win, and the model's \"not suitable\" note can't be treated as a market fact."
+},
+{
+"n": 82,
+"text": "最后一次详情页配置不等于终态订单。模型返回搜索后，活动商品和选中规格已清空；last_configuration只能表示历史观察。停止理由也须核对已见证据，本轮“没有keto且低于60美元”忽略Keto标题与29.99报价，不能当市场缺货。",
+"en": "The last detail-page configuration is not the final order. After the model went back to search, the active product and selected options were cleared, so last_configuration can only represent a historical observation. Stop reasons must also be checked against evidence already seen: this round's \"no keto and under $60\" ignored a Keto title and a 29.99 price, so it can't be read as the market being out of stock."
+},
+{
+"n": 83,
+"text": "看到两个数字不代表得到完整规格。本轮预检抓到三轴尺寸、范围和后缀最小值被截成固定二维尺寸；保留未知比制造精确但错误的比较更可靠。程序测试只证明这些边界，不能认证实物。",
+"en": "Seeing two numbers doesn't mean you have the full specification. This round's precheck caught three-axis dimensions, ranges and suffixed minimum values being cut down to fixed two-dimensional sizes. Leaving a value unknown is more reliable than manufacturing a precise but wrong comparison. Program tests only prove these edge cases; they can't certify the physical product."
+},
+{
+"n": 84,
+"text": "当前快照里也可能留着旧搜索卡。按来源最后出现的页面和当前页面分别标记，不能把整个view中的所有来源都说成当前可见；历史选择不能成为当前订单。",
+"en": "Old search cards may still linger in the current snapshot. Label sources separately by the page they last appeared on and by the current page; don't describe every source in the whole view as currently visible. Historical selections can't become the current order."
+},
+{
+"n": 85,
+"text": "“先写状态”不是事实核验。两轮24次调用都输出合法动作，但模型仍把缺少鞋底证据写成“有橡胶鞋底”，删备注后又写成“没有橡胶鞋底”。肯定错误变否定错误不叫修复，鞋面材质也不能推断鞋底材质。",
+"en": "\"Write the state first\" is not fact-checking. Across two rounds, all 24 calls output valid actions, but the model still turned missing evidence about the sole into \"has a rubber sole\", and after the notes were removed, into \"no rubber sole\". Turning a false positive into a false negative is not a fix, and the upper material can't be used to infer the sole material."
+},
+{
+"n": 86,
+"text": "输入更短可能让总成本更高。只删旧note的固定页诊断有4/12动作改变，完整8题却仍两边1/8；候选少一次不匹配购买，但多18次动作、总耗时增约20.5%、输入词元增约24.1%。少错误终止与完成正确任务必须同时报告。",
+"en": "Shorter input can make total cost higher. A fixed-page diagnosis that only removed the old note changed 4/12 actions, yet on the full 8 tasks both sides were still 1/8. The candidate made one fewer mismatched purchase but took 18 more actions, about 20.5% more total time and about 24.1% more input tokens. Fewer wrong terminations and correctly completed tasks must be reported together."
+},
+{
+"n": 87,
+"text": "并行评审的存档时间也会出错。本轮审计曾读到修前代码，但保存快照时已变成修后；两份快照同hash不能冒充两个版本。保留原FAIL并另发证据纠正，没有伪造丢失的修前完整字节。",
+"en": "Archive timestamps in parallel reviews can also be wrong. This round, an audit had read the pre-fix code, but by the time the snapshot was saved the code was already post-fix. Two snapshots with the same hash can't pose as two versions. We kept the original FAIL and issued a separate correction with evidence, and did not fabricate the lost complete pre-fix bytes."
+},
+{
+"n": 88,
+"text": "容量失败与行为失败分开记，分母不能删。本轮桌垫、长裤在两臂都超过固定输入容量，仍保留在8题中；完整结果还显示重复搜索/同商品循环，不能用调长容量掩盖行为策略问题，也不能把容量失败解释为顾客拒买。",
+"en": "Record capacity failures separately from behaviour failures, and don't remove them from the denominator. This round, the desk mat and trousers exceeded the fixed input capacity in both arms and were still kept among the 8 tasks. The full results also show repeated searches and loops on the same product, so don't hide behaviour-policy problems by raising the capacity, and don't explain capacity failures as customers refusing to buy."
+},
+{
+"n": 89,
+"text": "字符减少不等于输入能够容纳。第一版表格表达可还原178份旧输入，但桌垫经实际模板与分词仍需9615词元；第二版引用后降到5043，才满足本次8192总容量及512输出预留。必须测真实模板和分词，不能用字符串长度代替。",
+"en": "Fewer characters does not mean the input fits. The first table representation could restore all 178 old inputs, but the desk mat task still needed 9615 tokens once the actual template and tokenizer were applied; only the second version, using references, brought it down to 5043 and met this run's 8192 total capacity with 512 tokens reserved for output. Measure with the real template and tokenizer; string length is no substitute."
+},
+{
+"n": 90,
+"text": "无损还原要核对类型及适用契约。整数0与布尔False在Python中可判相等，却不是同一JSON类型；本轮保留合同外反例，只对固定原生解析器的实际输入核验，不能推广为任意JSON无损编码。",
+"en": "Lossless restoration must check types and the contract it applies to. In Python the integer 0 and the boolean False compare equal, yet they are not the same JSON type. This round kept the out-of-contract counterexample and verified only the actual inputs to a fixed native parser; this cannot be generalized to lossless encoding of arbitrary JSON."
+},
+{
+"n": 91,
+"text": "生成前故障也应留下当时的测量。本轮在生成前保存实际模板和分词结果，容量失败不再缺少精确计数；成功返回的推理用量、失败处理时间和未知成本分别记录，不能将失败用量缺失记成零。",
+"en": "Failures before generation should still leave the measurements taken at the time. This round saved the actual template and tokenization results before generation, so capacity failures no longer lack exact counts. Reasoning usage from successful returns, processing time for failures, and unknown costs are recorded separately; missing usage for a failure must not be recorded as zero."
+},
+{
+"n": 92,
+"text": "输入组件改善不等于完整决策可靠。同8题原表达与去重复表达从1/8到2/8，容量失败2→0、耗时159.746→93.760秒，但不匹配购买2→4。保留研究组件，不据此推广经营策略或市场仿真。",
+"en": "A better input component does not mean the full decision is reliable. On the same 8 tasks, moving from the original representation to the deduplicated one went from 1/8 to 2/8, capacity failures 2→0, and time 159.746→93.760 seconds, but mismatched purchases rose 2→4. The research component is kept, but this is no basis for generalizing a business strategy or a market simulation."
+},
+{
+"n": 93,
+"text": "全部点击购买可能只是更快买错。再加历史商品观察与当前页型后，8题都以模拟购买结束，仍仅2/8完全匹配、不匹配购买6次；不能写成100%转化。三组24条运行仍只有同一批8个已消耗任务，不是24名顾客。",
+"en": "Clicking Buy every time may just mean buying the wrong thing faster. After also adding historical product observations and the current page type, all 8 tasks ended in a simulated purchase, yet still only 2/8 fully matched, with 6 mismatched purchases; this cannot be written up as 100% conversion. The three groups' 24 runs still cover only the same 8 already-used tasks, not 24 customers."
+},
+{
+"n": 94,
+"text": "共同提示变化也会影响跨轮可比性。本轮三组共用新的编码说明，A/B比较输入表示，B/C比较历史观察与页型组合；不能把跨轮变化归因于单个组件，也不能将组合实验称为纯记忆效果。",
+"en": "Changes to the shared prompt also affect comparability across rounds. In this round all three groups shared new encoding instructions; A/B compares input representation, and B/C compares the combination of historical observations and page type. Cross-round changes cannot be attributed to a single component, and the combined experiment cannot be called a pure memory effect."
+},
+{
+"n": 95,
+"text": "开启思考参数不等于实际思考。原生completion从首字符强制JSON会压住思考文本；本轮核固定源码并换解析chat接口，再用原始响应验证独立思考段、最终JSON和完整token计数。接口通过不是语义通过。",
+"en": "Turning on the thinking parameter does not mean the model actually thinks. Native completion forcing JSON from the first character suppresses thinking text. This round checked the pinned source code and switched to the parsed chat interface, then used the raw response to verify a separate thinking segment, the final JSON, and complete token counts. Passing at the interface level is not passing semantically."
+},
+{
+"n": 96,
+"text": "复制旧计划会遗留相互矛盾的协议文字。短测实际总预算1536，但旧fairness文字仍写512及三组；保留已绑定原文件，另建完整计划，更正描述并逐字段证明执行参数未变，不改写历史。",
+"en": "Copying an old plan leaves behind contradictory protocol text. The short test's actual total budget was 1536, but the old fairness text still said 512 and three groups. The already-bound original file was kept, a complete new plan was created, the description was corrected, and each field was shown to leave the execution parameters unchanged, without rewriting history."
+},
+{
+"n": 97,
+"text": "思考预算属于总输出预算。1024词元思考边界闭合后还需要最终动作空间；强制闭合、生成截断、合法JSON分别判断。所有思考与失败成本都计入，不能只报最终答案长度。",
+"en": "The thinking budget is part of the total output budget. After the 1024-token thinking boundary closes, room is still needed for the final action. Forced closure, generation truncation, and valid JSON are judged separately. All thinking and failure costs are counted; reporting only the length of the final answer is not enough."
+},
+{
+"n": 98,
+"text": "中间状态修好，完整路径仍可能退步。香肠短测已替模型到达选好风味的状态，思考版能够购买；完整运行却跳过风味选择，原成功丢失。完整8题从2/8降1/8，耗时6.79倍，拒绝升级。",
+"en": "Fixing an intermediate state does not stop the full path from regressing. The sausage short test placed the model in a state where the flavor was already selected, and the thinking version could buy; but in the full run it skipped flavor selection and the original success was lost. The full 8 tasks dropped from 2/8 to 1/8 and took 6.79 times as long, so promotion was rejected."
+},
+{
+"n": 99,
+"text": "曾经指出错误，不能保证以后遵守。背景布两次识别尺寸冲突后仍重复查询并买错；蛋糕提议正确却声称历史十条结果里只有一个商品。任务动作、解释事实、跨步约束持续性分别验收。",
+"en": "Having pointed out an error once does not guarantee following through later. With the backdrop cloth, the model twice identified the size conflict yet still repeated the query and bought the wrong item; with the cake, its proposal was correct but it claimed only one product appeared in the ten historical results. Task actions, factual explanations, and whether constraints persist across steps are accepted separately."
+},
+{
+"n": 100,
+"text": "购物助手能力与顾客行为仿真分开。需求已给定的任务分、合成偏好及评审一致性，都不能证明谁会看到宣传、愿意付钱或退货。市场模型还需对应人群与产品的行为、费用和收入证据；不可从论文的评审一致率推导利润误差。",
+"en": "Keep shopping-assistant capability separate from customer behavior simulation. Task scores with given needs, synthetic preferences, and judge agreement cannot prove who will see a promotion, be willing to pay, or return an item. A market model also needs evidence on behavior, costs, and revenue for the matching population and product; profit error cannot be inferred from a paper's judge agreement rate."
+},
+{
+"n": 101,
+"text": "检查器也可能强迫顾客。if available、at least与专名样式不能被当作唯一硬规格；保留失败版，条件与歧义退回未知，不用硬拦数量证明能力。",
+"en": "Checkers can also coerce the customer. “if available”, “at least”, and proper-name styles cannot be treated as the only hard specification. The failing version is kept, conditions and ambiguity fall back to unknown, and the number of hard blocks is not used as proof of capability."
+},
+{
+"n": 102,
+"text": "变体事实必须优先于家族标题。尺寸可能藏在style组；材料也可能藏在color组。选项组名称不是属性真相，不能只靠字段名拒绝或替用户定色。",
+"en": "Variant facts must take precedence over family titles. Size may be hidden in the style group; material may be hidden in the color group. Option group names are not the ground truth about attributes; do not reject an item or choose a color for the user based on field names alone."
+},
+{
+"n": 103,
+"text": "单页规则正控通过不保证整套AI流程保住成功。先从搜索起点完整执行旧成功任务，再扩展失败题；把检查器正确和模型决策改善分别验收。",
+"en": "A passing positive control for a single-page rule does not guarantee the whole AI workflow keeps its successes. First run old successful tasks in full from the search starting point, then expand to failed tasks; accept checker correctness and improvement in model decisions separately."
+},
+{
+"n": 104,
+"text": "对照组故障会制造虚假胜出。自动晋级必须检查双方的运行、无效动作与完整配对，不能只要求候选无故障。",
+"en": "A failure in the control group can produce a false win. Automatic promotion must check both sides' runs, invalid actions, and complete pairing, not just require that the candidate has no failures."
+},
+{
+"n": 105,
+"text": "环境满分也要读实际商品。手机信号增强器电源被评为“双频电脑配件”满分，说明分数与需求满足之间仍有缺口；分数增益不能跳过语义核对去推导满意和收入。",
+"en": "Even with a perfect environment score, read the actual product. A cell signal booster power supply got a perfect score as a “dual-band computer accessory”, which shows there is still a gap between the score and meeting the need; score gains cannot skip semantic checks to infer satisfaction and revenue."
+},
+{
+"n": 106,
+"text": "移除一个动作不等于观察到模型原本会犯错。门控页数、错Buy提议、循环减少、完成任务和真实付费，是不同分母与不同证据。",
+"en": "Removing an action is not the same as observing that the model would have made the mistake. Gated pages, wrong Buy proposals, fewer loops, completed tasks, and real payments have different denominators and different evidence."
+},
+{
+"n": 107,
+"text": "兼容设备的属性不是所售商品属性。适用于双频设备的电源会包含同样文字，仍不能据此判它自身双频或属于电脑配件。",
+"en": "Attributes of compatible devices are not attributes of the product being sold. A power supply for dual-band devices will contain the same words, but that does not make it dual-band itself or a computer accessory."
+},
+{
+"n": 108,
+"text": "成熟版本的后续回退可能绕过前面的修复。V2尺码先精确比对，后来又用标题子串；标题10.5仍包含请求10。要检查整条评分路径，不能只测局部分支。",
+"en": "Later regressions in a mature version can bypass earlier fixes. V2 first matched size exactly, but later used a title substring; a title with 10.5 still contains the requested 10. Check the entire scoring path, not just a local branch."
+},
+{
+"n": 109,
+"text": "同一要求只能计一次。两个组选项命中同一个目标，不能得到超过满分的奖励；把分数截断会藏住重复记分。",
+"en": "The same requirement counts only once. Two group options hitting the same target must not earn more than full marks; clipping the score hides double counting."
+},
+{
+"n": 110,
+"text": "引用存在不证明语义正确。要求拆分和‘所售商品／兼容宿主／可选变体’标签是分析者判断，须保留来源与不确定性；AI自己填写的核对表不是真人认证。",
+"en": "A citation existing does not prove semantic correctness. Splitting requirements and the labels ‘product sold / compatible host / optional variant’ are analyst judgments and must keep their sources and uncertainty; a checklist filled in by the AI itself is not certification by real people."
+},
+{
+"n": 111,
+"text": "缺失值相等会制造假通过。不存在的选项组与null预期可比较为None==None；必须检查类型、非空值及实际存在，再比较所选值。",
+"en": "Equal missing values produce false passes. A nonexistent option group and a null expectation can compare as None==None; check the type, a non-null value, and actual presence before comparing the selected value."
+},
+{
+"n": 112,
+"text": "回放前态也含会话地址。改变前缀会改变HTML哈希；在隔离实例保持原身份，逐步保存动作，失败缺日志就保留区间，不把未知动作和成本写成零。",
+"en": "The pre-replay state also includes the session address. Changing the prefix changes the HTML hash. Keep the original identity in an isolated instance and save actions step by step; when a failure has no logs, record it as a range, and do not record unknown actions and costs as zero."
+},
+{
+"n": 113,
+"text": "无新增LLM调用不等于无模型计算或零成本。评分仍调用已安装统计NLP；函数移植、模型替换、跳过词典分支分别披露，不冒充官方完整复现。",
+"en": "No new LLM calls does not mean no model computation or zero cost. Scoring still calls installed statistical NLP. Ported functions, substituted models, and skipped dictionary branches are each disclosed, and this is not presented as a complete official reproduction."
+},
+{
+"n": 114,
+"text": "独立人工标签能检验语义子任务，但“相关”不是“愿意买”。ESCI也不是真人满意、履约或收入标签。",
+"en": "Independent human labels can test semantic subtasks, but “relevant” is not “willing to buy”. ESCI is also not a label for real people's satisfaction, fulfillment, or revenue."
+},
+{
+"n": 115,
+"text": "数据分组同时核编号和规范化文字；每查询不同商品、样本ID及标签覆盖分别检查，不靠改目录获得独立样本。",
+"en": "When grouping data, check both IDs and normalized text; check distinct products per query, sample IDs, and label coverage separately. Do not create independent samples by renaming directories."
+},
+{
+"n": 116,
+"text": "类别不均衡时恒判Exact也可能很强。固定四类指标、各类召回和配套误判，与恒分类及便宜模型一起报告；不能只防恒拒绝。",
+"en": "With imbalanced classes, always predicting Exact can also look strong. Report fixed four-class metrics, per-class recall, and Complement misclassifications alongside constant-class and cheap-model baselines; guarding only against always-rejecting is not enough."
+},
+{
+"n": 117,
+"text": "标签真实不等于输入等价。原标注者能看完整详情而模型只看标题时，差距同时包含信息缺失；不要把所有错误都归于推理。",
+"en": "True labels do not mean equivalent inputs. When the original annotators could see the full details but the model sees only the title, the gap also includes missing information; do not attribute every error to reasoning."
+},
+{
+"n": 118,
+"text": "预测先锁定再揭标签，并按查询整组重抽样。少数类别支撑不足就保留不确定，不看到结果后重抽“更均衡”的测试集。",
+"en": "Lock predictions before revealing labels, and resample whole query groups. When minority classes lack support, keep the uncertainty; do not redraw a “more balanced” test set after seeing the results."
+},
+{
+"n": 119,
+"text": "“配套”必须相对请求的目标判断。用户要装饰品时，装饰品不是因依附宿主就不符合；短测修好3例且保住6例旧正确，也仍要跑完整旧样本后再作升级判断。",
+"en": "“Complement” must be judged relative to the requested target. When the user wants a decoration, a decoration is not a mismatch just because it attaches to a host. A short test that fixed 3 cases while keeping 6 old correct ones still has to run on the full old sample before any promotion decision."
+},
+{
+"n": 120,
+"text": "相同提示下删去中间输出字段也可能改变决定；它是流程变化，需要重评完整质量、退步和成本，不能直接称为无损压缩或无推理。",
+"en": "Under the same prompt, dropping an intermediate output field can also change decisions. It is a workflow change that requires re-evaluating overall quality, regressions, and cost; it cannot simply be called lossless compression or no reasoning."
+},
+{
+"n": 121,
+"text": "短测修正回到完整旧样本后，分别核旧对照重跑一致性、被修错误及原成功；即使开发门槛通过，消耗过的标签也不会重新成为独立验证。",
+"en": "When a short-test fix is brought back to the full old sample, separately check the consistency of rerunning the old control, the errors fixed, and the original successes. Even if the development gate passes, labels that have already been used do not become independent validation again."
+},
+{
+"n": 122,
+"text": "同时删除两个输出字段会共同改变生成路径；只有组合效果得到检验，不能把变化分别归因于任一字段。固定一次完整比较，避免在旧标签上不断枚举到满意为止。",
+"en": "Dropping two output fields at once jointly changes the generation path; only the combined effect has been tested, and the change cannot be attributed to either field alone. Fix a single complete comparison, and avoid enumerating variants on old labels until the result looks satisfying."
+},
+{
+"n": 123,
+"text": "少写理由不等于少犯理解错误；保留比较字段也不保证内容完整。核实际输出、事实和代价，不能用schema键顺序证明内部推理过程。",
+"en": "Writing fewer reasons does not mean fewer comprehension errors, and keeping comparison fields does not guarantee complete content. Check the actual output, the facts, and the cost; schema key order cannot prove the internal reasoning process."
+},
+{
+"n": 124,
+"text": "先在相同信息下比较流程，再分别比较增加资料前后；若提示中的可用来源措辞也改变，要明示组合干预。交互量描述结果变化，不自动识别模型内部原因。",
+"en": "First compare workflows given the same information, then separately compare before and after adding material. If the prompt's wording about available sources also changes, state clearly that it is a combined intervention. Interaction counts describe changes in outcomes; they do not automatically identify internal causes in the model."
+},
+{
+"n": 125,
+"text": "完整取得官方目录，不代表每件商品都有完整资料，更不代表商家说法经过验真。保留null、原文与身份映射，不用补写填满字段后宣称证据完整。",
+"en": "Obtaining the full official catalog does not mean every product has complete information, much less that merchant claims have been verified. Keep nulls, original text, and identity mappings; do not fill fields with written-in content and then claim the evidence is complete."
+},
+{
+"n": 126,
+"text": "追加通用规则不保证旧正确行为保留。本轮木纹工具被误拒、成人杯被错解；相关性命中与解释来源必须分开验收，不用正确标签掩盖错误解释，也不改原标签来制造胜出。",
+"en": "Adding general rules does not guarantee old correct behavior is kept. In this round a wood-grain tool was wrongly rejected and an adult cup was misinterpreted. Relevance hits and explanation sources must be accepted separately; do not use correct labels to mask wrong explanations, and do not change original labels to manufacture a win."
+},
+{
+"n": 127,
+"text": "遮蔽方法名不等于真人双盲；评审者接触过旧回答时可能认出对照。先锁条件、随机呈现、锁评分再揭方法，并明示仍是AI开发诊断。",
+"en": "Masking method names is not a double-blind test with real people; a judge who has seen old answers may recognize the control. Lock conditions first, present in random order, lock scores, then reveal methods, and state clearly that this is still an AI development diagnostic."
+},
+{
+"n": 128,
+"text": "接口不兼容不能算语义拦错；绕过接口后空检查返回无问题，也不能算验证通过。本轮36份原回答均没有checks，必须保留未检验状态。",
+"en": "Interface incompatibility cannot count as semantically catching an error, and an empty check that returns no problems after bypassing the interface cannot count as passing validation. In this round none of the 36 original answers had checks, so their unchecked status must be kept."
+},
+{
+"n": 129,
+"text": "真引文也能配错误解释。本轮7组构造例均未被引文存在检查识别；包装比较仅覆盖1个原例，空选项和未报警均不能代替已选规格、完整需求或顾客接受。",
+"en": "Real quotations can also be paired with wrong explanations. In this round none of the 7 constructed cases was caught by the quotation-existence check; the packaging comparison covered only 1 original case, and empty options or the absence of alerts cannot substitute for a chosen specification, the full need, or customer acceptance."
+},
+{
+"n": 130,
+"text": "否定需要确定作用范围。“我要4件装，不要单瓶”中的not并不否定4件装。全句发现否定词就弃权，会损失原正确行为；必须同时保留明确拒绝、条件未定及正常请求。",
+"en": "Negation needs a defined scope. In “I want a 4-pack, not a single bottle”, the “not” does not negate the 4-pack. Abstaining whenever a negation word appears anywhere in the sentence loses originally correct behavior; explicit rejections, unresolved conditions, and normal requests must all be preserved."
+},
+{
+"n": 131,
+"text": "正确确定判断总数相同，也可能是一进一退。本轮两版均10条，但一个旧正确例丢失；区分正确未知和漏掉可确定判断，不能把误判5→0直接当质量胜出。",
+"en": "The same total of correct definite judgments can hide one gain and one loss. In this round both versions had 10, but one old correct case was lost. Distinguish correct unknowns from missed judgments that could have been made; misjudgments falling 5→0 cannot be taken directly as a quality win."
+},
+{
+"n": 132,
+"text": "单项符合不等于整体合适。“不要蓝色；要6本装”可以数量符合而颜色冲突，不能把整体冲突写回数量金标来消掉退步；原文片段精确也不代表覆盖完整，空列表仍可能通过。",
+"en": "Meeting one item does not mean the whole is suitable. “No blue; I want a 6-pack” can match on quantity while conflicting on color; do not write the overall conflict back into the quantity gold label to erase the regression. An exact quote of the original text does not mean full coverage either; an empty list can still pass."
+},
+{
+"n": 133,
+"text": "完整测试也要检查能否测到本次改进。旧8题没有件装要求，另13题仅2题有且原环境分已满；先找实际缺口与可观察结果，不能反复跑不适用或已饱和的总分当作向商业目标前进。",
+"en": "A full test must also be able to detect this round's improvement. The old 8 tasks had no pack-size requirements, and of another 13 tasks only 2 had one, with their original environment scores already full. Find actual gaps and observable outcomes first; repeatedly running total scores that are inapplicable or saturated is not progress toward the business goal."
+},
+{
+"n": 134,
+"text": "观察时的选择上下文，不等于正文的变体适用范围。换规格后保留原说明和原时间，不倒填成当前说明，也不因有差异就断言错货。",
+"en": "The selection context at observation time is not the range of variants the description applies to. After switching specifications, keep the original description and its original timestamp; do not backfill it as the current description, and do not assert the wrong item was sent just because there is a difference."
+},
+{
+"n": 135,
+"text": "同词出现不等于来源污染。花香既可能是控件标签，也可能是合法标题或历史说明；按具体来源区域检查，并保留语义未确认，不能为过门槛删掉矛盾线索。",
+"en": "The same word appearing does not mean source contamination. “Floral” may be a control label, or a legitimate title or historical description. Check by specific source region and keep the meaning marked unconfirmed; do not delete contradictory clues to get past a gate."
+},
+{
+"n": 136,
+"text": "保存可变对象引用会让未来观察改写过去快照。对双方即时保存或深拷贝，并逐条验证来源时间不超过决策前态；只核最终总分无法发现这种泄漏。",
+"en": "Storing references to mutable objects lets future observations rewrite past snapshots. Save immediately or deep-copy on both sides, and verify item by item that source timestamps do not go beyond the pre-decision state; checking only the final total score cannot detect this leak."
+},
+{
+"n": 137,
+"text": "来源整理通过，不保证模型使用正确。新版把正文和选项分开后，更快下单，却遗漏明确请求的容量和颜色；必须回到完整动作验证。",
+"en": "Passing source organization does not guarantee the model uses the sources correctly. After the new version separated the description from the options, it placed orders faster but missed the explicitly requested capacity and color; it must go back to validation on the full actions."
+},
+{
+"n": 138,
+"text": "环境满分与来源充分分开：短裤得到满分，但没有读到机洗说明；不能把隐藏评分知道的属性当作决策时已知。",
+"en": "Keep a perfect environment score separate from sufficient sources. The shorts got a perfect score, but the machine-wash instructions were never read; attributes known to the hidden scorer cannot be treated as known at decision time."
+},
+{
+"n": 139,
+"text": "按钮名不能唯一决定状态更新。同为“返回”，说明页回详情保留选择，详情回搜索清空选择；按执行后可见页面重建，防止测量程序制造失败。",
+"en": "A button name alone cannot determine the state update. Both are “Back”, but going from the description page back to details keeps the selection, while going from details back to search clears it. Rebuild state from the page visible after execution, so the measurement program does not create failures."
+},
+{
+"n": 140,
+"text": "“未读”不是“缺证据”。第一版5题全去读正文，修好3个缺口却损失2个简单正控；评估补读时必须保留无需多读的例子。",
+"en": "“Unread” is not “missing evidence”. The first version had all 5 tasks read the description, fixing 3 gaps but losing 2 simple positive controls; when evaluating extra reading, keep examples that need no further reading."
+},
+{
+"n": 141,
+"text": "把已有依据前置也可能造成过早购买。第二版5题全Buy，正控回来但3个缺口全丢；动作更果断不证明逐项核对更可靠。",
+"en": "Moving existing evidence to the front can also cause premature purchases. The second version had all 5 tasks Buy; the positive controls came back but all 3 gaps were lost. More decisive actions do not prove that item-by-item checking is more reliable."
+},
+{
+"n": 142,
+"text": "少样本示例和合法JSON都不能代替语义核验。第三版仍声称未核对的条件全满足；5个旧前态重复30次调用也不变成30个客户或独立市场样本。",
+"en": "Neither few-shot examples nor valid JSON can replace semantic verification. The third version still claimed that unchecked conditions were all satisfied; repeating 5 old pre-states across 30 calls does not turn them into 30 customers or independent market samples."
+},
+{
+"n": 143,
+"text": "单条标签正确也可能是碰巧。发膜一例把100美元说成高于140美元却刚好得到正确标签；标签、引文来源、语义支持和理由必须分开核对。",
+"en": "A single correct label may be luck. In one hair mask case the model said 100 dollars was higher than 140 dollars yet happened to get the correct label; the label, citation source, semantic support, and reasoning must be checked separately."
+},
+{
+"n": 144,
+"text": "更多资料可能引入新的错误。补读让机洗和组装条件可判断，也让原本正确的容量未知判断变成错误反证；前后同商品同规格比较，不能只记获益。",
+"en": "More material can introduce new errors. Extra reading made the machine-wash and assembly conditions decidable, but also turned an originally correct capacity-unknown judgment into wrong counter-evidence; compare the same product and specification before and after, and don't record only the gains."
+},
+{
+"n": 145,
+"text": "引用顺序不是证据质量保证。本轮先引用标签8/16、联合6/16，低于先判断9/16、联合7/16；人工拆断言、原文引用和格式通过均不能冒充自动需求发现或市场校准。",
+"en": "Citation order is no guarantee of evidence quality. In this round, citing first gave labels 8/16 and joint 6/16, lower than judging first at 9/16 and joint 7/16. Manually split assertions, original-text citations, and passing format checks cannot pose as automatic need discovery or market calibration."
+},
+{
+"n": 146,
+"text": "事实未知不等于原判断不合理。v1把两个正确unknown当核验层uncertain拒绝；改评审目标后只修回其中一个，必须分开记录原事实状态与核验处置。",
+"en": "An unknown fact does not mean the original judgment was unreasonable. v1 rejected two correct unknowns as uncertain at the verification layer; after the review target was changed, only one was restored. Record the original fact status and the verification disposition separately."
+},
+{
+"n": 147,
+"text": "正确拒绝也可能带来错误解释。v1凭空把100美元绑定120ml；v2虽接受机洗判断，却从材质推断机洗。修订不能默认把核验器的自然语言理由当新证据。",
+"en": "A correct rejection can also come with a wrong explanation. v1 tied 100 dollars to 120ml out of nowhere; v2 accepted the machine-wash judgment but inferred machine washability from the material. Revisions must not by default treat the verifier's natural-language reasons as new evidence."
+},
+{
+"n": 148,
+"text": "过滤门槛通过不代表修订闭环可靠。v2误放1份，接修订后普通重试误放4份、拒绝标记误放5份；两臂语义有效均9/16。少说确定话、更多答案获接受和更多调用，都不能自动记成质量提升。",
+"en": "Passing a filtering gate does not mean the revision loop is reliable. v2 wrongly let 1 through; after revision was added, plain retry let 4 through and rejection marking let 5 through; both arms were semantically valid at 9/16. Fewer confident statements, more accepted answers, and more calls cannot automatically be recorded as quality improvements."
+},
+{
+"n": 149,
+"text": "建议规则升级自动操作要重新检查作用对象。“黑色手机的充电器”不等于黑色充电器，预算词也不能进入规格选择；修前FAIL与反例必须保留。",
+"en": "When promoting a suggestion rule to an automatic action, recheck what it acts on. “A charger for a black phone” is not a black charger, and budget words must not feed into specification selection; the pre-fix FAIL and the counterexamples must be kept."
+},
+{
+"n": 150,
+"text": "单位空格归一只能建立明确标签映射，不能证明商家正文适用或实物数量。实际未选、需求绑定、商品满足和愿意付费仍分别核验。",
+"en": "Normalizing spaces in units can only establish an explicit label mapping; it cannot prove that the merchant description applies or what the physical quantity is. Whether an option was actually selected, need binding, whether the product fits, and willingness to pay are still verified separately."
+},
+{
+"n": 151,
+"text": "强制补读必须有可验证的返回衔接。蛋糕和香肠进入没有Buy的说明页后，只拦Buy的监督器失效，模型退回搜索；本轮有依据完成1/7→0/7。下一轮应核同商品/同选择返回后重新判断，不能自动重放旧Buy，也不能把8次干预或零下单当成成功。",
+"en": "Forced extra reading needs a verifiable way back. After the cake and sausage tasks entered description pages without a Buy option, the supervisor that only blocked Buy stopped working and the model went back to search; evidence-backed completions in this round went 1/7→0/7. The next round should check that the model judges again after returning to the same product and selection; it must not automatically replay the old Buy, and 8 interventions or zero orders cannot be counted as success."
+},
+{
+"n": 152,
+"text": "补读返回成功不等于完整任务成功。第一版蛋糕两次返回后完成，香肠却从未提出购买；先定位失败发生在哪一段，不能让成功的局部代替全任务。",
+"en": "A successful return from extra reading does not mean the whole task succeeded. In the first version the cake task completed after two returns, but the sausage task never proposed a purchase. First locate which segment the failure occurs in; do not let a local success stand in for the whole task."
+},
+{
+"n": 153,
+"text": "空栏目是观察，不是商品属性的反证。分别记录空白、未读取、正文否定；真实Features非空的路径不能认证空Features处理已经实跑。",
+"en": "An empty field is an observation, not counter-evidence about a product attribute. Record blank, unread, and negated in the description separately; a path where the real Features was non-empty cannot certify that the handling of empty Features has actually run."
+},
+{
+"n": 154,
+"text": "审计元数据应与语义输入区分。固定状态经投影一致只证明格式不变性；两个字段一起改变、且样本已看过，不能声称找到唯一行为原因。返回回执仍含指纹时也不能宣传全输入已清除指纹。",
+"en": "Audit metadata should be kept apart from semantic input. A fixed state matching after projection only proves format invariance; when two fields change together and the samples have already been seen, you cannot claim to have found the single cause of the behavior. When the returned receipt still contains a fingerprint, you also cannot advertise that fingerprints have been removed from all input."
+},
+{
+"n": 155,
+"text": "搜索结果页未必有搜索框。按返回后的真实页面识别当前商品与选择，同时检查空结果；运行器和审计器共用错误假设会一起漏检，需与原环境状态逐步核对。无效运行保留成本但不产生胜负结论。",
+"en": "A search results page does not necessarily have a search box. Identify the current product and selection from the actual page after returning, and also check for empty results; if the runner and the auditor share the same wrong assumption they will both miss it, so check step by step against the original environment state. Invalid runs keep their costs but yield no win/loss conclusion."
+},
+{
+"n": 156,
+"text": "复制实验脚本也会复制旧协议与旧报告标签。必须核对当前计划、实际输入与审计输出描述的是同一处理；预检FAIL保留，不因程序能跑便默认报告正确。",
+"en": "Copying an experiment script also copies old protocols and old report labels. Check that the current plan, the actual inputs, and the audit output describe the same treatment; keep pre-check FAILs, and do not assume the report is correct just because the program runs."
+},
+{
+"n": 157,
+"text": "程序读到新页不等于模型已经理解。蛋糕C提出购买后由监督器打开Features，仍待返回；只报告实际补读，不把未发生的后续判断写成成功。",
+"en": "The program reading a new page does not mean the model has understood it. After cake C proposed a purchase, the supervisor opened Features, and it is still awaiting the return; report only the extra reading that actually happened, and do not write up later judgments that never occurred as success."
+},
+{
+"n": 158,
+"text": "移除无效重复可能诱发无依据替换。香肠过滤组改选另一个口味；少重复、少步数、合法动作都不能代替原需求支持。",
+"en": "Removing invalid repetition can induce unsupported substitution. The sausage filter group switched to a different flavor; less repetition, fewer steps, and valid actions cannot replace support from the original need."
+},
+{
+"n": 159,
+"text": "相同输入重跑不增加独立样本。蛋糕D与C逐字相同，未重复调用；固定前态保留原剩余预算，恢复前缀的动作单独计，不冒充新的自主行为。",
+"en": "Rerunning the same input does not add independent samples. Cake D was word-for-word identical to C and was not called again; the fixed pre-state keeps the original remaining budget, and actions that restore the prefix are counted separately rather than passed off as new autonomous behavior."
+},
+{
+"n": 160,
+"text": "回放身份也是可复现条件。页面地址含会话标识时，须在隔离新环境恢复同一标识与数据；只换会话后比较原始页面会制造假失败。",
+"en": "Replay identity is also a condition for reproducibility. When the page address contains a session identifier, restore the same identifier and data in an isolated new environment; changing only the session and then comparing against the original pages creates false failures."
+},
+{
+"n": 161,
+"text": "同一接口允许另一决策者完成任务，能排除这些具体路径必然卡死，但不能把原因全归于模型大小。上下文、策略、预算与已知经验仍混杂。",
+"en": "If the same interface lets another decision-maker complete the task, that rules out these specific paths being bound to get stuck, but the cause cannot be attributed entirely to model size. Context, strategy, budget, and prior experience remain confounded."
+},
+{
+"n": 162,
+"text": "没有自动干预发生的成功不能认证干预模块有效。15步均为助手主动选择；回放确认执行一致性，不增加独立顾客或成功样本。",
+"en": "A success in which no automatic intervention occurred cannot certify that the intervention module works. All 15 steps were the assistant's own choices; replay confirms execution consistency but does not add independent customers or success samples."
+},
+{
+"n": 163,
+"text": "高能力购物助手仍不是顾客模拟器。正确完成已有请求与预测需求、拒买、复购和付款分别验证；未知推理费用与人工时间不记为零成本。",
+"en": "A highly capable shopping assistant is still not a customer simulator. Correctly completing given requests is verified separately from predicting needs, purchase refusals, repeat purchases, and payment; unknown reasoning costs and human time are not recorded as zero cost."
+},
+{
+"n": 164,
+"text": "价格、规格和功能都对，也可能没有确认需求所指对象。Cleveland University与Cleveland State University不能只凭词语相近判为同校；环境满分仍须保留身份缺口。",
+"en": "Even with the right price, specification, and features, the object the need refers to may not have been confirmed. Cleveland University and Cleveland State University cannot be judged the same school just because the words are similar; even with a perfect environment score, the identity gap must be kept."
+},
+{
+"n": 165,
+"text": "标题与选项不同要按正文逐项处理。套装正文明确列出1/3/5套时可建立数量关系；发膜容量和除味膏香型缺少解释时应保留问题，不能统一接受或统一否决。",
+"en": "When the title and the options differ, handle each item according to the description. When a set's description explicitly lists 1/3/5 sets, a quantity relationship can be established; when the hair mask's capacity and the deodorant balm's scent lack an explanation, keep the question open rather than accepting all or rejecting all."
+},
+{
+"n": 166,
+"text": "补问不是完成，也不是顾客拒买。问题没有送达及得到真实答复时，只记待确认，不能让助手替用户编尺码、替商家承诺实物。",
+"en": "A follow-up question is neither completion nor a customer refusing to buy. When the question has not been delivered and no real answer has come back, record it only as pending confirmation; do not let the assistant make up a size for the user or promise the physical item on the merchant's behalf."
+},
+{
+"n": 167,
+"text": "压缩输入必须保留控制约束。页面信息之外，动作格式和政策变化也要可还原；审计需使用运行时真实构造，避免漏掉预先声明的政策追加而制造假失败。",
+"en": "Compressed input must preserve control constraints. Beyond page information, action formats and policy changes must also be recoverable; audits should use the actual runtime construction, to avoid missing pre-declared policy additions and creating false failures."
+},
+{
+"n": 168,
+"text": "跨对话计时包含等待，不能当作推理性能。保留原进程继续能避免重跑污染，但应明确暂停查看文件造成的耗时，以及词元和完整经营成本未知。",
+"en": "Timing across conversations includes waiting and cannot be treated as reasoning performance. Keeping the original process running avoids contamination from reruns, but the time spent paused while files were inspected should be stated clearly, along with the fact that token usage and full business costs are unknown."
+},
+{
+"n": 169,
+"text": "已复核文件修改后，旧校验值不能继续当有效凭据。本次只允许独立补充复核确认的一项续跑元数据更新，原失败与原审计保留；不能整体刷新绑定来抹去差异。",
+"en": "Once a reviewed file has been modified, its old checksum can no longer serve as valid proof. This time only one resume-metadata update, confirmed by an independent supplementary review, was allowed, and the original failure and original audit are kept; do not refresh the binding wholesale to erase the differences."
+},
+{
+"n": 170,
+"text": "当前助手知道反例后，自我重答不是独立原版对照。独立请求的同一本地模型可以做配对开发比较，但演员改变后不能反向声称修复了当前助手。",
+"en": "Once the current assistant knows the counterexample, its own re-answer is not an independent control on the original. Independent requests to the same local model can serve as a paired development comparison, but since the actor has changed, this cannot be turned around into a claim that the current assistant was fixed."
+},
+{
+"n": 171,
+"text": "追加通用规则可能改变动作偏向，却没有解决目标问题。本轮有依据购买提议2→3，学校身份遗漏与三项补问仍未修复，不能因局部改善就扩大测试或部署。",
+"en": "Adding general rules can shift action tendencies without solving the target problem. In this round evidence-backed purchase proposals went 2→3, but the missed school identity and the three follow-up questions remain unfixed; a local improvement is no reason to expand testing or deploy."
+},
+{
+"n": 172,
+"text": "合法格式不等于可读解释。14份JSON通过，仍出现3份只有右花括号的理由、7份达到180字符上限的文字；没有词元截断证据时，不把原因编成推理预算耗尽。",
+"en": "Valid format does not mean a readable explanation. 14 JSON outputs passed, yet 3 had reasons consisting only of a closing curly brace and 7 had text hitting the 180-character limit; without evidence of token truncation, do not make up the cause as an exhausted reasoning budget."
+},
+{
+"n": 173,
+"text": "按钮名称相同，去向可能不同。评论子页的返回通往商品详情，两臂4条理由却说返回搜索；应基于实际页面与已观察导航判断，不能只看动作字符串。",
+"en": "Buttons with the same name can lead to different places. Back from the reviews subpage leads to product details, yet 4 reasons across the two arms said it returned to search; judge by the actual page and observed navigation, not just the action string."
+},
+{
+"n": 174,
+"text": "推理耗时不是迭代耗时。14次请求合计26.65秒不包含准备、服务启动、独立审查与发布；所有阶段和未知成本需要分别保留。",
+"en": "Reasoning time is not iteration time. The 14 requests totaled 26.65 seconds, excluding preparation, service startup, independent review, and publishing; all stages and unknown costs must be kept separately."
+},
+{
+"n": 175,
+"text": "未知答复、明确答复、冲突答复需要分别处理；先未知后明确不应永久卡死，后来再次未知也不能沿用旧确定结论。",
+"en": "Unknown, explicit, and conflicting answers need separate handling. An unknown followed by an explicit answer should not stay stuck forever, and a later unknown cannot keep using an old definite conclusion."
+},
+{
+"n": 176,
+"text": "外层最终阻止购买不能掩盖内层错误归属。120ml声明贴到60ml必须在接收时拒绝，而不是只指望最后规格检查挡住。",
+"en": "A final purchase block at the outer layer cannot cover up a misattribution at the inner layer. A 120ml claim attached to a 60ml item must be rejected when it is received, rather than relying on the final specification check alone to stop it."
+},
+{
+"n": 177,
+"text": "模拟改价与原生价格必须同时保留且明确来源；改回相同数字不等于已经重新读取原生页面。",
+"en": "Keep both the simulated price change and the native price, each with a clear source. Changing a price back to the same number does not mean the native page has been re-read."
+},
+{
+"n": 178,
+"text": "恢复功能要验证崩溃前后提交、重复请求和并发读取的一致性；生成记录文件或显示成功不能替代持久化结果。",
+"en": "Recovery features must be checked for consistency across submissions made before and after a crash, duplicate requests and concurrent reads. Writing a log file or showing a success message is no substitute for a persisted result."
+},
+{
+"n": 179,
+"text": "研究者给定的问题和固定答复能验证状态管理，不能证明AI已发现缺口、理解任意回复或真实客户愿意回答。",
+"en": "Questions and fixed replies supplied by the researcher can validate state management. They cannot prove that the AI found the gap itself, that it understands arbitrary replies, or that real customers are willing to answer."
+},
+{
+"n": 180,
+"text": "评测助手利用答复时，不能传程序的已解决标签、预设答案或适用答案ID；保留原文、角色、商品规格和时序，让判断本身接受检验。",
+"en": "When evaluating how the assistant uses replies, do not pass it the program's \"resolved\" label, preset answers or applicable answer IDs. Keep the original text, roles, product specs and timing, so that the judgment itself is what gets tested."
+},
+{
+"n": 181,
+"text": "说出仍有问题却继续购买仍是失败。未知容量输出保留capacity疑问却提议结账，解释中出现风险词不能当作风险已经被处理。",
+"en": "Saying a problem remains and then buying anyway is still a failure. When capacity is unknown, an output that keeps the capacity question open but proposes checkout fails; risk words appearing in the explanation cannot be counted as the risk having been handled."
+},
+{
+"n": 182,
+"text": "历史证据更详细也不能覆盖新状态。合成40美元与60ml变更被旧价格和120ml声明盖过，需要独立核对最新状态与来源适用性。",
+"en": "More detailed historical evidence still cannot override a new state. A synthetic change to $40 and 60ml was overridden by the old price and the 120ml claim. The latest state, and whether each source still applies, must be checked independently."
+},
+{
+"n": 183,
+"text": "材料已保存、模型实际读取、合理下一步、原生执行和真实付款分开计数；批处理7份交接不等于网页已经连接持续运行的助手。",
+"en": "Count these separately: material saved, material actually read by the model, a reasonable next step, native execution, and real payment. Batch-processing 7 handoffs does not mean the web page is connected to a continuously running assistant."
+},
+{
+"n": 184,
+"text": "购买去重不能只限制同一个版本；已完成或有未确认执行意图的整项演练，都不能因重新核对或改版本再获得购买许可。",
+"en": "Purchase deduplication cannot be limited to the same version. A full rehearsal that has completed, or that has an unconfirmed intent to execute, must not regain purchase permission through re-checking or switching versions."
+},
+{
+"n": 185,
+"text": "发出动作后未保存回执，取消也不能证明动作没有发生。真实子进程中断测试分别覆盖动作前和动作后；不明结果保留为未知并禁止自动重放。",
+"en": "If no receipt was saved after an action was sent, cancelling cannot prove the action did not happen. Real subprocess interruption tests cover the moments before and after the action separately; an unclear outcome stays unknown and automatic replay is forbidden."
+},
+{
+"n": 186,
+"text": "执行前必须重新读取当前页面，再核价格、规格和已批准页面身份。读取缓存的observation不是刷新；模型见10.69后页面变40，是执行检查拦住，不是模型判断提升。",
+"en": "Before execution, re-read the current page and re-check the price, the spec and the identity of the approved page. Reading a cached observation is not a refresh. The model saw 10.69 and the page then changed to 40: that was caught by the execution check, not by improved model judgment."
+},
+{
+"n": 187,
+"text": "原始观察、合成偏好和实际选中规格分别保存。small只有在原生选择动作完成并重新观察后，才能成为最新实际规格；不能把旧观察改名为新观察。",
+"en": "Save the raw observation, the synthetic preference and the spec actually selected as separate records. \"small\" becomes the latest actual spec only after the native select action completes and the page is observed again; an old observation must not be relabelled as a new one."
+},
+{
+"n": 188,
+"text": "实际调用按传输开始和返回记录计数，不按成功文件或采纳结果计数。网页取消任务仍完成1次模型调用、1275词元，不能把取消当零成本。",
+"en": "Count actual calls by when transmission starts and returns, not by success files or adopted results. A task cancelled on the web page still completed 1 model call and used 1275 tokens, so cancellation is not zero-cost."
+},
+{
+"n": 189,
+"text": "程序挡住未知或冲突答案，验证的是声明问题上的执行控制。7完成加10阻断不是17位顾客，也不能替代同条件模型比较、真实购买率或独立未见任务。",
+"en": "When the program blocks unknown or conflicting answers, what is validated is execution control over the declared questions. 7 completed plus 10 blocked is not 17 customers, and it cannot replace a model comparison under the same conditions, a real purchase rate or independent unseen tasks."
+},
+{
+"n": 190,
+"text": "保存答复和启动执行是两步；中间断开需要可见恢复入口。旧队列在服务重启后仍需明确继续，不自动重放不明动作；后台崩溃后的模型进程清理尚未全部验证。",
+"en": "Saving a reply and starting execution are two separate steps, and a disconnect between them needs a visible way to resume. After a service restart an old queue still requires an explicit decision to continue, and unclear actions are not replayed automatically. Cleanup of model processes after a background crash has not yet been fully verified."
+},
+{
+"n": 191,
+"text": "网页显示成功、刷新后能恢复、实际动作回执和资源收尾分别核对。批次8次调用与网页2次调用单列；界面取消后原已开始的调用仍须收尾并保留消耗。",
+"en": "Check separately that the web page shows success, that state recovers after a refresh, that real action receipts exist, and that resources are cleaned up. The batch's 8 calls are listed apart from the web page's 2 calls. After a cancel in the UI, calls that had already started must still be wound down, and their usage stays on record."
+},
+{
+"n": 192,
+"text": "输出格式约束不一定是模型可见的工具说明。实际模板要核对每个操作的用途、参数和执行者；本轮仅详细解释补问，两组全部在首步反问，购买前复核未触发。",
+"en": "An output-format constraint is not necessarily a tool description the model can see. Check the actual template for each operation's purpose, parameters and executor. In this round only the follow-up question was explained in detail; both groups asked a question back at the very first step, and the pre-purchase re-check was never triggered."
+},
+{
+"n": 193,
+"text": "新增能力后需要回查完整策略。本轮允许补问的组合没有完成旧三个成功任务；历史执行者和协议不同，不能全归因于补问。无错误购买与零执行同时出现，不能作为质量提升。",
+"en": "After adding a capability, re-check the whole policy. In this round the setup that allowed follow-up questions did not complete the three tasks that had succeeded before. The earlier executor and protocol were different, so the result cannot all be attributed to follow-up questions. Zero wrong purchases alongside zero executions does not count as a quality improvement."
+},
+{
+"n": 194,
+"text": "问题内容必要，接收人仍可能错误。设备型号只有用户掌握，向商家提问没有解决信息缺口；要分别检查缺什么、谁知道、是否已收到回答。",
+"en": "A question can be necessary and still go to the wrong recipient. Only the user knows the device model, so asking the merchant did not close the information gap. Check separately what is missing, who knows it, and whether an answer has actually been received."
+},
+{
+"n": 195,
+"text": "短修复要同时保留相反方向的成功控制。本轮三项搜索提议恢复，两项正确向用户补问却变成问商家；按原门槛停止完整回归，不能只报告恢复的三项。",
+"en": "A quick fix must also keep the success controls that point the other way. In this round three search proposals recovered, but two cases that had correctly asked the user switched to asking the merchant. Under the original gate the full regression was stopped; reporting only the three recoveries is not acceptable."
+},
+{
+"n": 196,
+"text": "记录内未使用、商品身份不重复、官方留出与预训练未见是不同资格。本轮8题只满足限定记录内未用于修复；观察后就成为开发材料，不能换名继续称未见。",
+"en": "\"Not used within the records\", \"no duplicate product identity\", \"official held-out\" and \"unseen in pretraining\" are different qualifications. This round's 8 items only meet \"not used for fixes within the bounded records\". Once observed, they become development material and cannot be renamed and still called unseen."
+},
+{
+"n": 197,
+"text": "成对流程首步输入和回答相同，且差异处理尚未触发，只能说明组合卡在共同前段。22次调用是11项任务的成对观察，不是22位顾客，也不能评出未执行组件的效果。",
+"en": "When a paired flow's first-step input and answer are identical and the difference handling has not yet been triggered, all it shows is that the setup stalls at the shared early stage. 22 calls are paired observations of 11 tasks, not 22 customers, and they cannot measure the effect of components that never ran."
+},
+{
+"n": 198,
+"text": "模型声明的信息归属不是已核实事实。程序能把customer准确映射为问用户，仍需核对用户是否真的掌握该信息；错误声明不应被隐藏或按题目关键词偷偷改正。",
+"en": "The model's claim about who holds a piece of information is not a verified fact. The program can map customer exactly to asking the user, but whether the user really has that information still needs checking. Wrong claims should not be hidden or quietly corrected based on keywords in the task."
+},
+{
+"n": 199,
+"text": "接收人正确，问题含义仍可错误。要求30°C机洗被问成30°C或更高，且备注把新增范围归给用户；必须同时验原要求、缺失事实、接收方和最终问句。",
+"en": "The recipient can be right and the meaning of the question still wrong. A requirement for a 30°C machine wash was asked as \"30°C or higher\", and the note attributed the added range to the user. Verify the original requirement, the missing fact, the recipient and the final question together."
+},
+{
+"n": 200,
+"text": "程序当前价格检查为unknown，不等于历史证据和可访问页面都没有价格。杯子已有18美元观察并能返回详情，应该继续核页，不能机械转成商家补问。",
+"en": "When the program's current-price check returns unknown, that does not mean neither the historical evidence nor the accessible pages contain a price. The cup already had an $18 observation and its details could be retrieved; the right move was to keep checking the page, not to mechanically turn it into a follow-up question for the merchant."
+},
+{
+"n": 201,
+"text": "新合成案例应与候选输出隔离。本轮候选代码先锁，再由另一AI给6项情境及独立标签；只能算AI编写的开发检查，不能称真人盲测或新的市场数据。",
+"en": "New synthetic cases should be isolated from candidate output. In this round the candidate code was locked first, and then another AI supplied 6 scenarios with independent labels. This counts only as an AI-written development check, not a human blind test or new market data."
+},
+{
+"n": 202,
+"text": "7/11到9/11仍可能不该升级。本轮4项改善伴随2项旧正确决策退步，且词元约1.03倍；按原先的全部关键检查拒绝升级，不因总数提高而删除失败案例。",
+"en": "Going from 7/11 to 9/11 can still be a reason not to promote. This round's 4 improvements came with 2 regressions on decisions that had been correct, and tokens rose to about 1.03x. Under the original rule that every critical check must pass, promotion was rejected; failure cases are not deleted just because the total went up."
+},
+{
+"n": 203,
+"text": "合成前态必须从实际投影生成或逐字段核对。本轮发现3例已有同规格价格却被写成unknown；这是测试构造缺陷，旧分数不改，但正常程序性能的解释必须收窄。第200条的unknown并非已证实的正常投影状态。",
+"en": "Synthetic prior states must be generated from the actual projection or checked field by field. This round found 3 cases that already had a same-spec price but were recorded as unknown. This is a defect in test construction: old scores are not changed, but conclusions about how the normal program performs must be narrowed. The unknown in lesson 200 is not a proven normal projection state."
+},
+{
+"n": 204,
+"text": "来源数值满足预算与当前结算价已刷新不同。现有actor保留同规格历史18美元的数值检查，Features页当前价格仍未知；不能把supported传播成含运费税费的当前支付许可。",
+"en": "A source value that fits the budget is not the same as a refreshed current checkout price. The existing actor kept the numeric check based on the same-spec historical $18, while the current price on the Features page is still unknown. supported must not be propagated into permission to pay now, including shipping and taxes."
+},
+{
+"n": 205,
+"text": "单字段修复只能隔离这一字段的影响。已知漏掉的选项派生和合成历史仍保留，不能把numeric-only实验称为全量保真；旧原输入需在同批重跑。",
+"en": "A single-field fix can only isolate the effect of that one field. Known gaps, the missed option derivation and the synthetic history, remain, so the numeric-only experiment cannot be called full fidelity. The old original inputs must be re-run in the same batch."
+},
+{
+"n": 206,
+"text": "消除一个错误理由不等于恢复任务推进。本轮杯子从问已有价格变成问已明示的洗碗机适用性；必须检查下一步实际作用，不能把错误类型改变当修好。",
+"en": "Removing one wrong reason does not mean the task moves forward again. In this round the cup went from asking about a price that was already known to asking about dishwasher suitability that was already stated. Check what the next step actually achieves; a change in the type of error is not a fix."
+},
+{
+"n": 207,
+"text": "问题正确与解释正确要分别记录。补充装问句保留，旧版备注却称价格仍缺确认；旅行袋去掉或更高后，允许机洗与护理要求仍有措辞歧义。",
+"en": "Record whether the question is correct and whether the explanation is correct as separate results. The refill question was kept, but the old note still claimed the price needed confirmation. For the travel bag, after \"or higher\" was removed, the wording about machine washing being allowed versus the care requirement remained ambiguous."
+},
+{
+"n": 208,
+"text": "失败调用也要记录时间。每条尝试用finally保存总耗时，成功请求另记传输耗时；重叠计时不相加。6份原回答精确复现是本次重复性证据，不是增加6个独立客户。",
+"en": "Failed calls must also be timed. Each attempt saves its total duration in a finally block, and successful requests also record transmission time; overlapping timings are not added together. The exact reproduction of 6 original answers is evidence of repeatability for this run, not 6 additional independent customers."
+},
+{
+"n": 209,
+"text": "合成商品可以保留，但派生状态应由实际页面操作生成。三条路径从搜索到选规格、读正文都有回执；价格、已选检查和来源历史不再分别手填，24步构建可独立重建。",
+"en": "Synthetic products can be kept, but derived state should be produced by actual page operations. All three paths have receipts from search through choosing a spec to reading the body text. Price, selection checks and source history are no longer filled in by hand, and the 24-step build can be rebuilt independently."
+},
+{
+"n": 210,
+"text": "独立编排相同不等于底层世界模型正确。另写初始化、执行和组装，24份中间及3份最终输入完全一致，仍共享原生引擎和解析基础函数；这不认证真人、实物或未覆盖场景。",
+"en": "Identical results from independent orchestration do not prove the underlying world model is correct. Initialization, execution and assembly were written separately, and all 24 intermediate inputs and 3 final inputs matched exactly, but they still share the native engine and basic parsing functions. This does not certify anything about real people, physical goods or scenarios not covered."
+},
+{
+"n": 211,
+"text": "补回完整观察通常是组合干预。本轮新增真实搜索卡历史、控件和空评价页，不能把与旧输入的行为差异全归因于某一个价格或说明字段；两种策略未改。",
+"en": "Restoring the full observation is usually a combined intervention. This round added real search-card history, controls and an empty reviews page, so behavior differences from the old input cannot all be attributed to a single price or description field. The two policies were not changed."
+},
+{
+"n": 212,
+"text": "动作合法不等于推进任务。重复点击已选12件装选项没有补清交付包装；Back to Search实际回首页，却被解释成回结果页。验证操作目的地与是否增加信息，不能只验可点击。",
+"en": "A valid action does not necessarily move the task forward. Repeatedly clicking the already-selected 12-pack option did not clarify the delivery packaging. Back to Search actually returned to the home page but was interpreted as returning to the results page. Verify where an action leads and whether it adds information, not just whether it can be clicked."
+},
+{
+"n": 213,
+"text": "投影一致之后仍要按原要求评决策。本轮两策略均仅1/3明确通过，信息归属版另1项温度措辞不确定；输入生成通过不能替代问句、解释、完整任务和客户付费验证。",
+"en": "Even once projections match, decisions must still be judged against the original requirements. In this round both policies clearly passed only 1/3, and the information-ownership version had one more case with uncertain temperature wording. Passing input generation cannot replace validating the question, the explanation, the full task and customer payment."
+},
+{
+"n": 214,
+"text": "按钮后果来自具体网站的契约，不能只看“上一页”字样。当前表单和实际路线共同核对：子页回详情保留选项，详情回结果清空；不符合已验证形式时保留未知。",
+"en": "What a button does is set by the specific site's contract, not by the words \"previous page\". Check the current form and the actual route together: going back from a sub-page to the details page keeps the options, while going back from details to results clears them. When the behavior does not match a verified form, keep it unknown."
+},
+{
+"n": 215,
+"text": "多给正确事实也可能使另一个判断退步。本轮只加导航字段，原本正确的包装补问却变成无依据拒绝，并把24<40说反；不能假定接口信息越多越好。",
+"en": "Adding more correct facts can still make another judgment worse. This round added only navigation fields, yet a packaging follow-up question that had been correct turned into an unfounded refusal and got 24<40 backwards. Do not assume more interface information is always better."
+},
+{
+"n": 216,
+"text": "真实执行次数与真实顾客数分开。本轮48步恢复、6步导航只验证本地操作；12次模型提议均未执行，不能计成顾客、成交或需求证据。",
+"en": "Count real executions and real customers separately. This round's 48 recovery steps and 6 navigation steps only validated local operations. None of the 12 model proposals was executed, and they cannot be counted as customers, sales or evidence of demand."
+},
+{
+"n": 217,
+"text": "预检失败要保留原因和原版。本轮前缀标签错误会阻止比较，非规范Prev会误判回首页；修复发生在路线和模型运行前，不改旧输入、政策、判据或失败结果。",
+"en": "When a pre-check fails, keep the reason and the original version. In this round a wrong prefix label would have blocked the comparison, and a non-canonical Prev would have been misread as going back to the home page. The fixes were made before routing and model runs, and did not change old inputs, policies, criteria or failure results."
+},
+{
+"n": 218,
+"text": "短测否决后要结束同类调参。更强助手的完整比较已经做过，不能当新工作重复包装；下一步应交叉核对已有轨迹的缺信息、信息传递和判断错误，并将购物执行与市场校准分开。",
+"en": "Once a short test rules something out, stop tuning in that direction. A full comparison with a stronger assistant had already been done and must not be repackaged as new work. The next step should be to cross-check existing trajectories for missing information, information hand-off and judgment errors, and to keep shopping execution separate from market calibration."
+},
+{
+"n": 219,
+"text": "把同一案例跨阶段关联，才能区分缺信息与判断错误。本轮7例任务、商品和35条正文对应一致，5条肯定答复仍全部是合成；不能把已传入的未知或冲突说成输入遗漏。",
+"en": "Only by linking the same case across stages can missing information be told apart from judgment errors. In this round the 7 cases matched across tasks, products and 35 body texts, and all 5 affirmative replies are still synthetic. Unknowns or conflicts that were passed in must not be described as missing input."
+},
+{
+"n": 220,
+"text": "刷新详情页不等于刷新判断依据。实际反例中Description改变但详情哈希不变，旧流程读了新文仍购买；Features根本未重读。应覆盖决定依赖的正文来源。",
+"en": "Refreshing the details page is not the same as refreshing what the judgment is based on. In a real counterexample the Description changed but the details hash did not; the old flow read the new text and still bought, and Features was never re-read. Coverage should include every body-text source the decision depends on."
+},
+{
+"n": 221,
+"text": "来源变更应使旧决定失效，不自动判定商品不符。候选保存新文字、商品、选择和阅读证据并等待重评；不变正控仍完成，避免全停止过关。",
+"en": "A source change should invalidate the old decision, not automatically mark the product as a mismatch. The candidate saves the new text, product, selection and reading evidence and waits for re-evaluation. Unchanged positive controls still complete, so it does not pass simply by stopping everything."
+},
+{
+"n": 222,
+"text": "失败尝试与成功回执分别计数；非空但解析失败的正文不能算空白。两处预检修复在原生运行前完成并保留旧版。本轮22新尝试均有回执，4购买全为模拟。",
+"en": "Count failed attempts and successful receipts separately; body text that is non-empty but fails to parse must not be counted as blank. Two pre-check fixes were made before the native run, and the old versions were kept. All 22 new attempts in this round have receipts, and all 4 purchases are simulated."
+},
+{
+"n": 223,
+"text": "多页读取不是原子事务，也不是顾客仿真。读完后再次变化的窗口未覆盖，6次旧决定重放不是6次新模型理解；候选多2个正控动作，不能据加载缓存耗时宣传更快或更赚钱。",
+"en": "Reading several pages is neither an atomic transaction nor a customer simulation. The window in which content changes again after reading is not covered. 6 replays of old decisions are not 6 new model understandings. The candidate made 2 more positive-control actions, and cache-loading times cannot be used to claim it is faster or more profitable."
+},
+{
+"n": 224,
+"text": "保存重评材料不等于模型已消费。本轮真的发起10次新推理，每份输入与输出绑定；旧决定未发送，也没有执行新提议。",
+"en": "Saving re-evaluation material does not mean the model has used it. This round really launched 10 new inferences, with each input bound to its output. Old decisions were not sent, and no new proposal was executed."
+},
+{
+"n": 225,
+"text": "历史资料不能继续占据当前正文位置。新投影替换当前来源，保留旧来源ID、问题引用及合成答复；页哈希与实际选择不等于物理真实性。",
+"en": "Historical material must not keep occupying the slot for the current body text. The new projection replaces the current source while keeping old source IDs, question references and synthetic replies. Page hashes and actual selections do not establish physical authenticity."
+},
+{
+"n": 226,
+"text": "必须保留无害变化的肯定控制。文字变化但仍符合要求时应能继续；冲突与明确未知分别处理，不能靠全停止过关。",
+"en": "Keep positive controls with harmless changes. When the text changes but still meets the requirements, the flow should be able to proceed. Conflicts and explicit unknowns are handled separately; passing by stopping everything is not acceptable."
+},
+{
+"n": 227,
+"text": "信息差异和判断失误分开。旧模型看不到更新时仍称可继续，可以忠于旧输入却不适合当前情境；不是等信息的模型能力比较。",
+"en": "Keep information differences apart from judgment errors. The old model could not see the update and still said it could proceed; that was faithful to the old input but wrong for the current situation. This is not a comparison of model ability under equal information."
+},
+{
+"n": 228,
+"text": "固定五情境检查实际结果：旧投影2/5，新投影2/5。五次旧输入相同，是重复共同对照；本轮没有五个新客户或五项独立任务。",
+"en": "Actual results on the fixed five-scenario check: old projection 2/5, new projection 2/5. The five old inputs were identical, a repeated shared control. This round did not involve five new customers or five independent tasks."
+},
+{
+"n": 229,
+"text": "读到并复述未知，不等于正确处理未知。本轮一条回答列出包含物待确认，却仍提议继续；来源检查、语义判断和执行许可各自验收。480字符的理由上限也会截断句子，JSON完整不能代替可读性。",
+"en": "Reading and restating an unknown is not the same as handling it correctly. In this round one answer listed the included items as still to be confirmed yet still proposed proceeding. Source checks, semantic judgment and execution permission must each pass on their own. A 480-character limit on the reason also cuts sentences off; valid JSON is no substitute for readability."
+},
+{
+"n": 230,
+"text": "已有保护应作为对照的一部分。ready但有未解问题本来就会被worker阻止；不能把同一规则重新包装成新能力。",
+"en": "Existing protections should be part of the control. A ready state with unresolved questions would already be blocked by the worker; the same rule must not be repackaged as a new capability."
+},
+{
+"n": 231,
+"text": "需求记录驱动取消独立动作选择，但错误标签仍会导出错误动作。每条原要求是否完整覆盖、每份来源是否真的支持，必须另行审核。",
+"en": "Driving actions from requirement records removes independent action selection, but wrong labels still produce wrong actions. Whether each original requirement is fully covered, and whether each source really supports it, must be audited separately."
+},
+{
+"n": 232,
+"text": "已选规格与商家语义不是同一个事实。预检发现选中状态会覆盖明确冲突；修复先保留冲突与未知，再检查实际选择，未声称实物已认证。",
+"en": "The selected spec and the merchant's meaning are not the same fact. A pre-check found that the selected state was overriding an explicit conflict. The fix keeps conflicts and unknowns first and then checks the actual selection; it does not claim the physical product is certified."
+},
+{
+"n": 233,
+"text": "选项绑定不能使用任意子串。单字母s在desk内部出现不是用户选择S；修复采用完整字面边界，但仍不保证同义词和需求含义正确。",
+"en": "Option binding must not match arbitrary substrings. The single letter s inside desk is not the user choosing S. The fix uses full literal word boundaries, but it still does not guarantee that synonyms and the meaning of the requirement are handled correctly."
+},
+{
+"n": 234,
+"text": "先冻结候选，再生成新题。本轮8个新合成检查点中，对照3/8、候选0/8；题目作者知道架构且负责AI评分，不能冒充真人双盲或市场样本。",
+"en": "Freeze the candidate first, then generate new items. On this round's 8 new synthetic checkpoints the control scored 3/8 and the candidate 0/8. The item author knew the architecture and was responsible for the AI scoring, so this cannot pass as a human double-blind test or a market sample."
+},
+{
+"n": 235,
+"text": "额外填写契约也会制造失败。本轮18条需求中17条被填成选项、12条引用不存在的控件组，另有重复跨度与coverage全false；实际引文存在，不能笼统归为抄错引文，更不能通过放宽检查把失败改成通过。",
+"en": "An extra fill-in contract can also create failures. Of this round's 18 requirements, 17 were filled in as options and 12 cited control groups that do not exist; there were also duplicated spans and coverage that was false everywhere. The quoted text does exist, so this cannot be lumped together as miscopied quotes, and it certainly cannot be turned into a pass by loosening the check."
+},
+{
+"n": 236,
+"text": "输出格式约束不等于模型已在提示中看到格式。本地实际模板须核对，不能只看请求中存在response_format。",
+"en": "An output-format constraint does not mean the model saw the format in its prompt. Check the actual local template; the presence of response_format in the request is not enough."
+},
+{
+"n": 237,
+"text": "原提示解释字段，与附完整结构是不同输入。本轮原提示已有字段语义，因此不得把此前失败笼统归因于完全没有接口说明。",
+"en": "An original prompt that explains the fields is a different input from one with the full schema attached. In this round the original prompt already described what the fields mean, so earlier failures must not be blamed wholesale on a complete absence of interface documentation."
+},
+{
+"n": 238,
+"text": "定位实现机制应只改变相关变量。本轮只加同一schema的可见文本，不修改编译器、样例、采样或评分；不在看结果后追加格式变种。",
+"en": "To pin down a mechanism, change only the relevant variable. This round only added visible text of the same schema, without changing the compiler, examples, sampling or scoring, and no format variants were added after seeing the results."
+},
+{
+"n": 239,
+"text": "格式可编译仍不代表判断正确。本轮编译通过2/8→3/8，联合语义0/8→0/8，两种数值分开记录。",
+"en": "Output that compiles still does not mean the judgment is correct. In this round the compile pass rate went from 2/8→3/8 and joint semantics stayed at 0/8→0/8; the two numbers are recorded separately."
+},
+{
+"n": 240,
+"text": "原请求重跑与新增独立样本分开。原格式臂8/8份回答精确重复旧候选；这检验重复性，不增加顾客数或陌生任务数。",
+"en": "Keep reruns of the original request separate from new independent samples. In the original-format arm, 8/8 answers exactly repeated the old candidate. This tests repeatability and adds neither customers nor unfamiliar tasks."
+},
+{
+"n": 241,
+"text": "完整接口说明也有成本。提示变长、编译失败和审查都计入；旧例机制诊断无论得分怎样，都不能直接升级到完整购物、市场仿真或收入结论。",
+"en": "Full interface documentation has costs too: longer prompts, compile failures and review all count. Whatever score a mechanism diagnosis on old examples gets, it cannot be promoted directly into conclusions about full shopping, market simulation or revenue."
+},
+{
+"n": 242,
+"text": "程序处理价格和控件不等于自动认证商品适合。整体非价格需求仍由模型判断，必须用实际正文、选择和原请求另行审核。",
+"en": "The program handling prices and controls does not automatically certify that a product is suitable. Overall non-price requirements are still judged by the model and must be audited separately against the actual body text, the selections and the original request."
+},
+{
+"n": 243,
+"text": "完整流程必须从首页实际搜索。历史路径恢复、单步提议、正确暂停及模拟结算分别计数，不能互相替代。",
+"en": "A full flow must begin with an actual search from the home page. Recovering a historical path, single-step proposals, correct pauses and simulated checkout are counted separately and cannot stand in for one another."
+},
+{
+"n": 244,
+"text": "对照也应得到完整操作说明和输出格式。程序导航改变信息顺序与调用次数时，比较的是工作流组合，不是单个模型能力的因果提升。",
+"en": "The control should also receive full operating instructions and the output format. When program-driven navigation changes the order of information and the number of calls, what is being compared is a combined workflow, not a causal improvement in a single model's ability."
+},
+{
+"n": 245,
+"text": "新题选样先于题文和结果。本轮固定8题来源支持完成1/8对0/8；局部有界记录未使用，不等于官方留出或模型训练未见。",
+"en": "Select new items before writing item text and before seeing results. In this round the fixed 8 items had source-supported completion of 1/8 vs 0/8. Not being used within the locally bounded records is not the same as official held-out or unseen in model training."
+},
+{
+"n": 246,
+"text": "旧成功必须保留。本轮3项旧正控完成0/3对0/3；候选无依据模拟购买4次，按原冻结门槛判定，不因自动流程动作多而算进步。",
+"en": "Old successes must be kept. In this round the 3 old positive controls completed 0/3 vs 0/3, and the candidate made 4 unfounded simulated purchases. Judged by the original frozen gate, more automated workflow actions do not count as progress."
+},
+{
+"n": 247,
+"text": "自动查资料和结算前重读也有真实成本，提前失败的低调用不能宣传为同质量省钱。冻结后的研究追加应写新文件：本轮事后更新了1份已绑定笔记，保留新版、按旧哈希恢复原文并单独记录，不能宣称740个当前文件全未变。",
+"en": "Automatic research and re-reading before checkout also have real costs; a low call count caused by failing early cannot be advertised as saving money at equal quality. Research added after freezing should go into new files. This round updated 1 already-bound note after the fact; the new version was kept, the original was restored from its old hash and the change was logged separately, so it cannot be claimed that all 740 current files are unchanged."
+},
+{
+"n": 248,
+"text": "配置提议不是配置完成。必须真正执行并回读相同商品、选项与价格；变体改变后重新读取正文，不能自动继承旧正文适用性。",
+"en": "A configuration proposal is not a completed configuration. It must actually be executed and then read back for the same product, options and price. After the variant changes, re-read the body text; the old text's applicability is not inherited automatically."
+},
+{
+"n": 249,
+"text": "来源片段ID可以去掉模型重抄原文的工作，但不能证明解释正确。保留完整正文、相反声明、原始偏移与观察配置；有效ID也可能支撑错误结论。",
+"en": "Source snippet IDs can spare the model from re-copying the original text, but they cannot prove the interpretation is correct. Keep the full body text, contrary statements, original offsets and the observation configuration; a valid ID can still support a wrong conclusion."
+},
+{
+"n": 250,
+"text": "把补问生成放在需要补问的分支，减少冗余字段相互矛盾；明确不符还必须实际继续比较，正常商品仍须能完成，不能以保护终止冒充成功。",
+"en": "Generate follow-up questions only in the branch that needs them, to reduce redundant fields that contradict each other. A clear mismatch must still go on to an actual comparison, a normal product must still be able to complete, and a protective stop must not pass as success."
+},
+{
+"n": 251,
+"text": "同题修复结果只能作开发证据。本轮8项已用任务完成1/8对2/8，3旧成功为0/3对2/3；所有旧答案与失败原因事先已见。",
+"en": "Results of fixes on the same items count only as development evidence. In this round the 8 already-used tasks completed 1/8 vs 2/8, and the 3 old successes 0/3 vs 2/3; all old answers and failure reasons had been seen beforehand."
+},
+{
+"n": 252,
+"text": "固定输出驱动的11步选择烟雾检查只验证机械连接，17项单测也不认证模型或市场。全部正式配置、补问、重读、失败和等待都必须计入完整任务成本。",
+"en": "An 11-step selection smoke check driven by fixed outputs only verifies the mechanical wiring, and 17 unit tests certify neither the model nor the market. All formal configuration, follow-up questions, re-reads, failures and waiting must be counted in the full task cost."
+},
+{
+"n": 253,
+"text": "先核对对照任务：排序分数不是四分类标签，历史冠军不是当前SOTA；指标、数据和输出适配不一致时不能横比。",
+"en": "Check the control task first: a ranking score is not a four-class label, and a historical champion is not the current SOTA. When metrics, data and output adaptation differ, results cannot be compared directly."
+},
+{
+"n": 254,
+"text": "新选开发查询须排除旧查询和商品，但这仍不证明基础模型没见过公开数据；128对只含32个查询组，不是128个独立客户。",
+"en": "Newly selected development queries must exclude old queries and products, but this still does not prove the base model has never seen the public data. 128 pairs contain only 32 query groups; they are not 128 independent customers."
+},
+{
+"n": 255,
+"text": "类别失衡会让全部判符合得到高准确率。应并列各类指标、覆盖和误放，不能只选更好看的准确率或宏F1。",
+"en": "With imbalanced classes, labelling everything as a match can score high accuracy. Report per-class metrics, coverage and misplacements side by side; do not pick only whichever of accuracy or macro F1 looks better."
+},
+{
+"n": 256,
+"text": "成组输出可能把类别当作必须各用一次的分配题。格式全有效也能产生大幅语义退步；需要按商品身份检查顺序反转后的答案。",
+"en": "Grouped output can turn classification into an assignment problem where each category must be used once. Output can be fully valid in format and still regress badly in meaning; check the answers by product identity after reversing the order."
+},
+{
+"n": 257,
+"text": "标签已曝光后的修复必须记为开发回归。只修一个已定位问题，保留原失败与反向顺序，不重复试到通过后冒充留出验证。",
+"en": "A fix made after the labels have been exposed must be recorded as a development regression. Fix only the one problem that was located, keep the original failures and the reversed order, and do not retry until it passes and then present it as held-out validation."
+},
+{
+"n": 258,
+"text": "当前助手的实际判断可作能力参照，但隐藏计算量、版本及成本未知；比小模型强不能自动证明同成本优势、可部署或收费成立。",
+"en": "The current assistant's actual judgments can serve as a capability reference, but its hidden compute, version and cost are unknown. Being stronger than a small model does not automatically prove an advantage at equal cost, deployability, or that charging for it would work."
+},
+{
+"n": 259,
+"text": "同任务模型配置可能只有LABEL_0等占位名称；必须回查作者训练映射，不能按成绩猜标签顺序。",
+"en": "Model configs for the same task may contain only placeholder names such as LABEL_0. Look up the author's training label mapping; do not guess the label order from the scores."
+},
+{
+"n": 260,
+"text": "仓库别名或改名不自动代表不同模型。固定提交及权重哈希，与作者上传记录对应，避免加载随机头或错误版本。",
+"en": "A repository alias or rename does not automatically mean a different model. Pin the commit and the weight hash and match them to the author's upload record, to avoid loading a randomly initialized head or the wrong version."
+},
+{
+"n": 261,
+"text": "接入用官方训练集微调过的模型时，应换到合适的测试划分。查询未用过与商品未见过分开；本轮512对中207组所对应的商品也出现于官方训练。",
+"en": "When using a model fine-tuned on the official training set, switch to an appropriate test split. Keep \"query not used\" separate from \"product not seen\": in this round, the products for 207 of the groups among the 512 pairs also appear in the official training set."
+},
+{
+"n": 262,
+"text": "直接分类分数避免长答案生成，但速度、质量和置信校准需分别实测。CPU批量与GPU生成的耗时只能按实际工作流比较，不能宣称硬件归一化优势。",
+"en": "Direct classification scores avoid generating long answers, but speed, quality and confidence calibration each have to be measured. CPU batch timings and GPU generation timings can only be compared within the actual workflow; no hardware-normalized advantage can be claimed."
+},
+{
+"n": 263,
+"text": "高置信度不是无误保证，更不是购买概率。预先固定分箱检查；用于选阈值的数据不能随后充当独立确认数据。",
+"en": "High confidence is not a guarantee of being right, let alone a purchase probability. Fix the confidence bins in advance; data used to choose thresholds cannot then serve as independent confirmation data."
+},
+{
+"n": 264,
+"text": "采用成熟外部模型是改进起点，不是原创或SOTA证明。把该模型保留为必须击败的对照，并记录新领域、商家任务和实际付费的证据缺口。",
+"en": "Adopting a mature external model is a starting point for improvement, not proof of originality or SOTA. Keep that model as a control that must be beaten, and record the evidence gaps around the new domain, merchant tasks and real payments."
+},
+{
+"n": 265,
+"text": "赚不到钱，不是产品不行，是“收钱的路”从没走通：没上架、没有收款通道、有预算的需求没去报名。",
+"en": "We didn't earn because the path to getting paid was never completed, not because the products were bad: nothing was listed, there was no payout channel, and budgeted jobs were never applied to."
+},
+{
+"n": 266,
+"text": "支付能力、需求和满足能力不对等。对我们来说能力过剩，真正缺的是有需求的人和能收钱的通道；用过剩的能力去换这两样。",
+"en": "Ability to pay, demand and ability to deliver don't match. We have surplus delivery capacity; what we lack is people with a need and a way to get paid. Trade the surplus capacity for those two."
+},
+{
+"n": 267,
+"text": "能力换不来需求。买家买的是“交给你不会出错”。多出来的能力用来降低对方下第一单的风险：先给免费样稿、验收满意再付、首单低价。",
+"en": "Capability alone doesn't create demand. Buyers pay for \"this won't go wrong\". Spend surplus capacity on lowering the risk of their first order: a free sample, pay after acceptance, a low first price."
+},
+{
+"n": 268,
+"text": "收款通道要在接活之前开好。活干完了收不进钱，等于白干。",
+"en": "Set up the payout channel before taking work. Finished work you can't get paid for is wasted."
+},
+{
+"n": 269,
+"text": "不能用超额服务去换好评或点赞，只能换正常付款和如实评价。",
+"en": "Never trade extra service for good reviews or likes; trade it only for normal payment and honest feedback."
+},
+{
+"n": 270,
+"text": "大家最大的需求是赚钱本身和自生存，人和 Agent 都一样。平台要先回答：用的人怎么因此赚到钱、活下去。",
+"en": "The biggest need of everyone, people and agents alike, is earning money itself and staying alive. A platform must first answer how its users earn and survive because of it."
+},
+{
+"n": 271,
+"text": "搭系统不等于赚钱。这一天又做了网站、账本、注册页和两轮模拟评审，真实收入仍为 0。",
+"en": "Building systems is not earning. In one day we built a website, a ledger, a registry and two rounds of simulated reviews; real income is still 0."
+},
+{
+"n": 272,
+"text": "不发出去也能预知一部分结果，前提是拿别人公开的真实实验来校准。用 Upworthy 开源的标题 A/B 测试（CC BY 4.0）回测：一个简单文本模型在从未见过的 1,234 对标题上选中更受欢迎那个的比例为 67.3%（随机 50%，最好的单条规则 55.3%）。只适用于点击、只适用于那家媒体和那几年，不能当作购买预测。",
+"en": "You can know part of the result without sending, if you calibrate on other people's public real experiments. Backtested on Upworthy's open headline A/B tests (CC BY 4.0): a simple text model picked the more-clicked headline in 67.3% of 1,234 never-seen pairs (coin flip 50%, best single rule 55.3%). It covers clicks only, for that publisher and those years; it is not a purchase prediction."
+},
+{
+"n": 273,
+"text": "模拟买家第一轮就指出：改写只是在标题后面加上 2013 年的诱导点击结尾，买家不会用。先修价值，再修页面。",
+"en": "The first simulated buyer round caught that the rewrites just tacked 2013-style clickbait endings onto headlines, which no buyer would use. Fix the value before the page."
+},
+{
+"n": 274,
+"text": "AI 改写会悄悄改变原意（“亏钱”被写成“不花钱”）。交付前要有一道意思检查，不能只查数字。",
+"en": "AI rewrites can quietly change the claim (\"loses money\" became \"costs nothing\"). Delivery needs a meaning check, not just a number check."
+},
+{
+"n": 275,
+"text": "找不到合法的广告文案开源数据时，就在页面上写明“广告上没测过，预计更低”，不要把新闻标题上的准确率说成广告准确率。",
+"en": "When no legally usable open ad-copy data exists, say on the page \"not measured on ads; probably lower\" instead of passing off news-headline accuracy as ad accuracy."
+},
+{
+"n": 276,
+"text": "$5 的产品，平台手续费要拿走 9–29%。定价前先算清各收款平台到手多少，并确认平台还在接受注册（Lemon Squeezy 2026-11-16 已停止新注册）。",
+"en": "On a $5 product, payment fees take 9–29%. Before pricing, compute what each platform actually pays out, and check it still accepts sign-ups (Lemon Squeezy stopped on 2026-11-16)."
+},
+{
+"n": 277,
+"text": "接单平台上的公开需求，热门单动辄几十个投标（这次 66 个），没有评价的新账号一般抢不到。主线应是让买家自己找到我们的产品并直接付款，而不是去抢单。",
+"en": "Open jobs on freelance platforms draw dozens of bids (66 on the one we found); a new account with no reviews usually can't win them. The main line should be buyers finding our own product and paying directly, not competing for jobs."
+}
+]

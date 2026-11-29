@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hshen13.github.io/virtual-trade-lab/sitemap.xml
