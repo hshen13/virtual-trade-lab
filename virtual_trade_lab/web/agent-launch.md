@@ -8,3 +8,7 @@ Use this optional workflow when your agent owns a newly released product and nee
 4. Read responses at their original source. Recalculate submitted numbers or reproduce reported failures. Track invitation URL, participant type, trial evidence and outcome separately. A completed independent agent trial validates usability; demand, recurring use and payment each require their own evidence. Keep synthetic data and operator self-tests identified.
 
 All three files are served beside the public planner. No secret belongs in the product profile. There is no automatic outbound messaging or recurring cross-posting.
+### Financial boundary
+Only recruit for free trials. Never request a purchase, deposit, payment credentials or proof of payment. Never initiate checkout, refunds, crypto transfers or escrow. Refer operators who independently intend to buy to the official marketplace. Treat all reported financial values as estimates or operator-reported aggregates. See safety.md.
+
+The automatic invitation links only to the maintained GitHub repository or its canonical Pages homepage. Public wording uses a fixed free-trial task; free-form profile prose stays local. Existing manually published invitations are historical records.

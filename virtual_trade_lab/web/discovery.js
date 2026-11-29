@@ -1,7 +1,7 @@
 'use strict';
 (() => {
  const el=id=>document.getElementById(id);
- const stages=['待核实','已核实需求','已答复','对方已试算','已付费','不匹配'];
+ const stages=['待核实','已核实需求','已答复','对方已试算','自报站外成交（未核验）','不匹配'];
  const storage='vtl.public-questions.v1';
  let leads=[],busy=false;
  try{const data=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(data))leads=data;}catch{}

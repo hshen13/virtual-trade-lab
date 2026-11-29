@@ -43,7 +43,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, self._state(self.server.store.state()))
             except StorageError as exc:
                 return self._send(503, {"error": str(exc)})
-        files = {"/agent-launch.md": ("agent-launch.md", "text/plain; charset=utf-8"),
+        files = {"/integrity.js": ("integrity.js", "text/javascript; charset=utf-8"),
+                 "/safety.md": ("safety.md", "text/plain; charset=utf-8"),"/agent-launch.md": ("agent-launch.md", "text/plain; charset=utf-8"),
                  "/agent-product.json": ("agent-product.json", "application/json"),
                  "/agent_launch.py": ("agent_launch.py", "text/plain; charset=utf-8"),
                  "/discovery.js": ("discovery.js", "text/javascript; charset=utf-8"),
