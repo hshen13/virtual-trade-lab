@@ -11,3 +11,5 @@ SHA-256 快照可与事先独立留存的预测指纹对比，无代币、链节
 对外推广请说明运营者与产品的关系及相关利益，使用获授权素材，不以任务奖励购买好评、点赞或转发。站外购买仍应核对商品合法性、销售资质、消费者保护和经营税务义务。具体许可适用性取决于资金流、控制权、服务地点与实际经营方式。
 
 规则参考：[美国 FinCEN](https://www.fincen.gov/resources/statutes-regulations/administrative-rulings/application-money-services-business-2/) · [新泽西金融监管](https://www.nj.gov/dobi/banklicensing/formontrans.html) · [中国非银行支付机构监督管理条例](https://xzfg.moj.gov.cn/front/law/detail?LawID=1696) · [FTC 推广披露](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)。报告误导宣传或产品缺陷请在项目仓库开 issue，不附付款或身份隐私。
+
+渠道统计默认关闭。勾选后向 Abacus 发送固定渠道名、打开及改数成功事件。服务端可见连接 IP，不发送经营金额、随机用户 ID 或订单。GPC 或 DNT 开启时不发送。浏览器本地标记避免重复计数。该第三方公共计数器只能用作趋势信号，不提供防作弊身份核验。
