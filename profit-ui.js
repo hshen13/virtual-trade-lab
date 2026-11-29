@@ -20,7 +20,7 @@ function fields(container, schema) {
  }
 }
 function read(schema){return Object.fromEntries(schema.map(([key])=>[key,byId(key).valueAsNumber]));}
-function showExample(){planFields.forEach(([key],i)=>{byId(key).value=examples[byId('preset').selectedIndex][i];});render();}
+function showExample(){if(byId('preset').value==='shared')return;planFields.forEach(([key],i)=>{byId(key).value=examples[byId('preset').selectedIndex][i];});render();}
 function render(){
  const valid=byId('plan').checkValidity(), p=read(planFields);
  byId('metrics').replaceChildren();byId('scenarios').replaceChildren();
@@ -106,10 +106,51 @@ byId('history-input').onsubmit=e=>{
  render();drawStrategies();
 };
 byId('share-tool').onclick=async()=>{
- const url='https://hshen13.github.io/virtual-trade-lab/';
+ let url;try{url=shareUrl();}catch(e){byId("share-status").textContent=e.message;return;}
  const status=byId('share-status');
  try {
   if(navigator.share){await navigator.share({title:'广告利润实验室',url});status.textContent='已打开系统分享。';}
   else {await navigator.clipboard.writeText(url);status.textContent='已复制公开链接。';}
  } catch(e){status.textContent=e.name==='AbortError'?'分享已取消。':url;}
+};
+const publicHome='https://hshen13.github.io/virtual-trade-lab/';
+const sharedFields=[...planFields,...strategyInputs];
+function shareUrl(){
+ if(!byId('include-plan').checked)return publicHome;
+ if(!byId('plan').reportValidity()||!byId('market').reportValidity())throw Error('请先补全有效参数');
+ return publicHome+'#plan1='+sharedFields.map(([k])=>String(byId(k).valueAsNumber)).join(',');
+}
+function restoreShared(){
+ if(!location.hash.startsWith('#plan1='))return;
+ const raw=location.hash.slice(7).split(',');
+ const valid=raw.length===sharedFields.length&&sharedFields.every(([key,,min,max],i)=>{
+  const v=Number(raw[i]);
+  return raw[i].trim()!==''&&Number.isFinite(v)&&v>=min&&v<=(max??1e10)&&(!['rounds','audience'].includes(key)||Number.isInteger(v));
+ });
+ if(!valid){byId('share-status').textContent='分享参数不完整，已保留默认示例。';return;}
+ sharedFields.forEach(([key],i)=>{byId(key).value=Number(raw[i]);});
+ const shared=byId('preset');shared.add(new Option('分享的自定义方案','shared',true,true));shared.onchange=()=>{if(shared.value!=='shared'){shared.querySelector('[value=shared]')?.remove();showExample();}};
+ byId('evidence-note').textContent='当前参数由分享者输入，尚未核验其来源。';
+ render();drawStrategies();
+}
+restoreShared();
+byId('save-card').onclick=()=>{
+ if(!byId('plan').reportValidity()||!byId('market').reportValidity())return;
+ const p=read(planFields),m=read(strategyInputs),v=forecast(p);
+ const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=650;
+ const g=canvas.getContext('2d');
+ g.fillStyle='#143d32';g.fillRect(0,0,1000,650);g.fillStyle='#dceadd';
+ g.font='26px sans-serif';g.fillText('Virtual Trade Lab  /  广告利润实验室',50,68);
+ g.fillStyle='white';g.font='bold 48px sans-serif';g.fillText('投 '+money(p.budget)+'，点击价多少会亏？',50,169,895);
+ g.font='30px sans-serif';g.fillText('静态保本点击价  '+money(v.maxCpc)+'    当前  '+money(p.cpc),50,250);
+ g.fillText('考虑竞争与受众饱和后的增量利润',50,340);
+ g.fillStyle='#bce1bb';g.fillText('直接分期  '+money(campaignPath(p,m,'steady',m.pressure).profit),50,404);
+ g.fillText('小额试投  '+money(campaignPath(p,m,'pilot',m.pressure).profit),50,457);
+ g.font='22px sans-serif';g.fillStyle='white';g.fillText('情景推演 · 税前 · 外部点击价每轮涨 '+m.pressure+'% · 非实测收益',50,545);
+ g.fillText('hshen13.github.io/virtual-trade-lab/',50,599);
+ canvas.toBlob(blob=>{
+  if(!blob){byId('share-status').textContent='无法生成图片，请使用链接分享。';return;}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='广告盈亏结果卡.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ },'image/png');
 };
