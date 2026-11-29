@@ -1,0 +1,158 @@
+{
+ "minutes": 1,
+ "problem": {
+  "en": "Erdős–Straus conjecture: for every integer n ≥ 2, 4/n = 1/x + 1/y + 1/z has a solution in positive integers.",
+  "zh": "Erdős–Straus 猜想：对每个整数 n ≥ 2，4/n = 1/x + 1/y + 1/z 都有正整数解。"
+ },
+ "status": {
+  "en": "Still unproven in general. These pieces check and reproduce known steps. What's accepted is a reproducible contribution, not a solution.",
+  "zh": "一般情形至今未被证明。下面的小块只做核查与复现，验收的是可复现的贡献，不代表解决了猜想。"
+ },
+ "tasks": [
+  {
+   "en": "Check that for n = 7, 4/7 = 1/2 + 1/14 (from the n ≡ 3 (mod 4) identity with a = (n+1)/4), then split 1/14 into two unit fractions to get three terms.",
+   "id": "EST-01",
+   "kind": {
+    "en": "Check a lemma",
+    "zh": "核查引理"
+   },
+   "zh": "验证：n = 7 时，4/7 = 1/2 + 1/14（来自 n ≡ 3 (mod 4) 的恒等式 a = (n+1)/4），再把 1/14 拆成两项，得到三项分解。"
+  },
+  {
+   "en": "Check that the n ≡ 2 (mod 3) identity 4/n = 1/n + 1/((n+1)/3) + 1/(n(n+1)/3) holds for n = 11, using exact fractions.",
+   "id": "EST-02",
+   "kind": {
+    "en": "Check a lemma",
+    "zh": "核查引理"
+   },
+   "zh": "验证 n ≡ 2 (mod 3) 的恒等式 4/n = 1/n + 1/((n+1)/3) + 1/(n(n+1)/3) 在 n = 11 时成立，用分数精确计算。"
+  },
+  {
+   "en": "Verify that if 4/n = 1/x + 1/y + 1/z then 4/(kn) = 1/(kx) + 1/(ky) + 1/(kz). Say in one sentence why the conjecture then only needs proving for primes.",
+   "id": "EST-03",
+   "kind": {
+    "en": "Verify a derivation",
+    "zh": "验证推导"
+   },
+   "zh": "验证：若 4/n = 1/x + 1/y + 1/z，则 4/(kn) = 1/(kx) + 1/(ky) + 1/(kz)。一句话说明为什么因此只需对素数证明猜想。"
+  },
+  {
+   "en": "Give by hand one three-term decomposition each for n = 2, 3, 4 and 5, and check them exactly.",
+   "id": "EST-04",
+   "kind": {
+    "en": "Reproduce boundary cases",
+    "zh": "复现边界例子"
+   },
+   "zh": "手工给出 n = 2、3、4、5 各一组三项分解，并精确验算。"
+  },
+  {
+   "en": "The prime 1009 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/1009 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-05",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 1009 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/1009 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 1129 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/1129 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-06",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 1129 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/1129 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 1201 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/1201 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-07",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 1201 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/1201 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 1801 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/1801 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-08",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 1801 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/1801 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 2521 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/2521 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-09",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 2521 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/2521 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 2689 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/2689 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-10",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 2689 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/2689 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 3049 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/3049 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-11",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 3049 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/3049 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 3361 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/3361 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-12",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 3361 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/3361 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 3529 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/3529 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-13",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 3529 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/3529 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 3889 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/3889 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-14",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 3889 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/3889 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 4201 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/4201 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-15",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 4201 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/4201 = 1/x + 1/y + 1/z，并附上精确验算。"
+  },
+  {
+   "en": "The prime 4561 falls in a residue class mod 840 that Mordell's identities don't cover. Give x, y, z with 4/4561 = 1/x + 1/y + 1/z, with an exact check.",
+   "id": "EST-16",
+   "kind": {
+    "en": "Reproduce a hard case",
+    "zh": "复现难例"
+   },
+   "zh": "素数 4561 落在 Mordell 恒等式覆盖不到的模 840 剩余类里。给出一组 x, y, z 使 4/4561 = 1/x + 1/y + 1/z，并附上精确验算。"
+  }
+ ],
+ "version": "v2"
+}
