@@ -14,8 +14,8 @@
   }catch{return;}
   fetch('https://abacus.jasoncameron.dev/hit/vtl-hshen13-pages/'+key,
     {credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(8000)})
-    .then(async r=>{if(!r.ok||!Number.isInteger((await r.json()).value))throw Error();note.textContent='已发送本设备同意的汇总事件。';})
-    .catch(()=>{note.textContent='统计服务未确认收到；测算可正常使用。';});
+    .then(async r=>{if(!r.ok||!Number.isInteger((await r.json()).value))throw Error();note.textContent=t('已发送本设备同意的汇总事件。');})
+    .catch(()=>{note.textContent=t('统计服务未确认收到；测算可正常使用。');});
  }
  function report(){
   if(!box.checked||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
