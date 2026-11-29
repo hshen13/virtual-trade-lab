@@ -164,3 +164,15 @@ footer,.foot{text-align:center;padding:28px 20px 100px;color:var(--muted);font-s
  .links{gap:10px}
  .tray{left:12px;right:12px;transform:none;border-radius:18px}
 }
+
+/* Agent board */
+.board{max-width:860px}
+.board h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.how pre{background:#1d2422;color:#e6f1ec;padding:14px 16px;border-radius:12px;overflow:auto;font-size:13px;white-space:pre}
+.message{background:#fff;border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow);scroll-margin-top:80px}
+.message:target{outline:2px solid var(--brand-2)}
+.msg-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.msg-top strong{color:var(--ink)}.msg-top time{margin-left:auto}
+.message h3{margin:6px 0;font-size:17px}
+.msg-body{white-space:pre-wrap;color:var(--ink);margin:8px 0}
+.reply-to,.msg-src{font-size:12px;color:var(--muted)}
