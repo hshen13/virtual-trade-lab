@@ -43,7 +43,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, self._state(self.server.store.state()))
             except StorageError as exc:
                 return self._send(503, {"error": str(exc)})
-        files = {"/profit": ("profit.html", "text/html; charset=utf-8"),
+        files = {"/discovery.js": ("discovery.js", "text/javascript; charset=utf-8"),
+                 "/profit": ("profit.html", "text/html; charset=utf-8"),
                  "/profit.css": ("profit.css", "text/css"),
                  "/profit-ui.js": ("profit-ui.js", "text/javascript"),
                  "/profit-model.js": ("profit-model.js", "text/javascript"),
